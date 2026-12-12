@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, noai, noimageai">
+<title>Design Digest · 11. decembra 2026</title>
+<meta name="description" content="Písmo a obraz sa rozpadajú na častice, ASCII znaky a bodové mračná, kým vedľa stoja pokojné serifové nadpisy s kurzívou. Napätie medzi rozsypaným pixelom a pevnou editoriálnou mriežkou.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Design Digest">
+<meta property="og:title" content="Design Digest · 11. decembra 2026">
+<meta property="og:description" content="Písmo a obraz sa rozpadajú na častice, ASCII znaky a bodové mračná, kým vedľa stoja pokojné serifové nadpisy s kurzívou. Napätie medzi rozsypaným pixelom a pevnou editoriálnou mriežkou.">
+<meta property="og:image" content="https://design-digest-feedback.newsdesign.workers.dev/img/34fb79ff9370bc6f0662.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Digest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #ffffff; --ink: #111111; --muted: #8a8a8a; --line: #ececec; --fill: #f4f4f4; --nav-h: 48px; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e0e0e; --ink: #ededed; --muted: #7a7a7a; --line: #222222; --fill: #1a1a1a; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 "Inter Tight", system-ui, -apple-system, sans-serif; letter-spacing: -.005em;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .wrap { padding: 0 40px; } }
+
+header.top .wrap { display: flex; align-items: center; height: 64px; gap: 20px; font-size: 14px; }
+.logo { font-weight: 500; white-space: nowrap; }
+.spacer { flex: 1; }
+.pager, .nav { display: flex; gap: 20px; color: var(--muted); white-space: nowrap; }
+.pager a:hover, .nav a:hover, .nav a[aria-current] { color: var(--ink); }
+@media (max-width: 599px) { header.top .wide { display: none; } }
+
+.hero { display: grid; gap: 28px; padding: 64px 0 56px; }
+@media (min-width: 900px) {
+  .hero { padding: 72px 0 64px; }
+  .hero.split { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: end; gap: 56px; }
+  .hero.split h1 { font-size: clamp(40px, 6vw, 88px); }
+}
+.hero h1 { font-weight: 400; font-size: clamp(40px, 7vw, 88px); line-height: 1; letter-spacing: -.04em; margin: 0; }
+.hero p { color: var(--muted); margin: 18px 0 0; }
+.theme .kicker { margin: 0 0 8px; font-size: 13px; }
+.theme .theme-text { color: var(--ink); margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty; }
+
+/* section bar: under the hero, then stuck to the top while scrolling */
+.secnav { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -16px; padding: 0 16px; }
+@media (min-width: 768px) { .secnav { margin: 0 -40px; padding: 0 40px; } }
+.secnav.stuck { box-shadow: 0 1px 0 var(--line); }
+.secnav-in {
+  position: relative; display: flex; align-items: center; gap: 22px; height: var(--nav-h); overflow-x: auto;
+  scrollbar-width: none; white-space: nowrap; font-size: 14px; color: var(--muted);
+}
+.secnav-in::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) {
+  .secnav-in { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); padding-right: 32px; }
+}
+.secnav a { transition: color .15s; }
+.secnav a:hover, .secnav a.on { color: var(--ink); }
+.secnav a span { margin-left: 6px; font-variant-numeric: tabular-nums; opacity: .7; }
+.secnav .lib { margin-left: auto; }
+
+section.block { padding: 0 0 96px; scroll-margin-top: calc(var(--nav-h) + 8px); }
+section.block h2 {
+  display: flex; align-items: baseline; gap: 12px; margin: 0 0 24px; padding-top: 16px;
+  border-top: 1px solid var(--line); font-size: 15px; font-weight: 500;
+}
+section.block h2 small { color: var(--muted); font-size: inherit; font-weight: 400; }
+section.block h2 .n { margin-left: auto; }
+section.block h2 a.n { color: var(--muted); font-weight: 400; }
+section.block h2 a.n:hover { color: var(--ink); }
+section.saved:not(.open) { padding-bottom: 48px; }
+.saved-toggle {
+  display: flex; align-items: baseline; gap: 12px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.saved-toggle small { color: var(--muted); font-size: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
+.saved-toggle .toggle-label { color: var(--muted); font-weight: 400; }
+.saved-toggle:hover .toggle-label { color: var(--ink); }
+.secnav + section.block, .secnav + .feature { margin-top: 8px; }
+.grid { display: grid; gap: 48px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+.card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.shot { display: block; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--fill); cursor: zoom-in; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .4s ease; }
+.card:hover .shot img { transform: scale(1.015); }
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.text { flex: 1; min-width: 0; }
+.title { font-size: 15px; font-weight: 500; line-height: 1.3; margin: 0; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta a:hover { color: var(--ink); }
+.why { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 6px 0 0; }
+.dna { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; min-width: 0; }
+.swatches { display: flex; gap: 3px; flex: none; }
+.sw {
+  width: 12px; height: 12px; padding: 0; border: 0; border-radius: 3px; cursor: copy;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25);
+}
+.sw.copied { outline: 1px solid var(--ink); outline-offset: 1px; }
+.fonts { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tech { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+/* pick of the day: one card across the page */
+.feature { padding: 16px 0 96px; scroll-margin-top: calc(var(--nav-h) + 8px); }
+.feature h2 { margin: 0 0 20px; font-size: 15px; font-weight: 500; }
+.feature h2 small { color: var(--muted); font-weight: 400; margin-left: 12px; font-size: inherit; }
+.card.feature-card { display: grid; gap: 20px 40px; }
+@media (min-width: 900px) { .card.feature-card { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
+.feature-card .shot { border-radius: 8px; }
+.feature-card .title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; }
+.feature-card .meta { font-size: 14px; margin-top: 8px; }
+.feature-card .pick-why { color: var(--ink); font-size: 17px; line-height: 1.45; margin: 18px 0 0; text-wrap: pretty; }
+.feature-card .why { font-size: 14px; margin-top: 10px; }
+.feature-card .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+.alerts { margin: 24px 0 0; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 6px; font-size: 13px; }
+.alerts p { margin: 0; }
+.alerts p + p { margin-top: 8px; }
+
+.taste { margin-bottom: 40px; max-width: 640px; }
+.taste h3 { display: flex; align-items: baseline; gap: 12px; }
+.taste-text { color: var(--ink); font-size: 14px; white-space: pre-line; }
+.taste textarea {
+  display: block; width: 100%; min-height: 200px; margin: 0 0 10px; padding: 12px; resize: vertical;
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.taste textarea:focus { outline: none; border-color: var(--muted); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 13px; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.solid:hover { opacity: .85; }
+.btn.lg { font-size: 14px; padding: 8px 16px; }
+.link-btn { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
+.taste .hint { margin: 10px 0 0; }
+
+.votes { display: flex; gap: 2px; margin: -6px -8px 0 0; }
+.vote {
+  width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted);
+  cursor: pointer; display: grid; place-items: center; font: inherit; font-size: 13px;
+}
+.vote svg { width: 15px; height: 15px; }
+.vote:hover { color: var(--ink); }
+.vote[aria-pressed="true"] { color: var(--ink); }
+@media (hover: hover) {
+  .vote { opacity: 0; transition: opacity .15s; }
+  .card:hover .vote, .vote:focus-visible, .vote[aria-pressed="true"], .feature-card .vote { opacity: 1; }
+}
+.card.hidden-vote .shot, .card.hidden-vote .text { opacity: .25; }
+
+.empty { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 24px 0 72px; color: var(--muted); font-size: 13px; }
+footer h3 { font-size: 13px; font-weight: 500; color: var(--ink); margin: 0 0 10px; }
+.days { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 32px; }
+.days a:hover, .days a.on { color: var(--ink); }
+.health span { margin-right: 16px; white-space: nowrap; }
+.health .bad { color: var(--ink); }
+.health { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.health .hist { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: 1px; }
+.health .hist b { width: 4px; height: 8px; border-radius: 1px; background: var(--line); }
+.health .hist b.ok { background: var(--muted); opacity: .55; }
+.health .hist b.bad { background: #e5484d; }
+[hidden] { display: none !important; }
+
+/* the owner (a device opened from the email, which carries the key) votes and edits the taste;
+   everyone else just reads — and can subscribe */
+body:not(.owner) .owner-only, body.owner .visitor-only { display: none !important; }
+.subscribe { display: flex; flex-wrap: wrap; gap: 8px; max-width: 440px; margin-top: 28px; }
+.subscribe input[type=email] {
+  flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px;
+}
+.subscribe input[type=email]:focus { outline: none; border-color: var(--muted); }
+.subscribe .btn { padding: 7px 18px; font-size: 15px; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.subscribe .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.sub-note { flex-basis: 100%; margin: 4px 0 0 !important; font-size: 13px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; line-height: 1.4;
+  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: 3px 10px; cursor: pointer; white-space: nowrap;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip small { color: var(--muted); font-size: inherit; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .6; }
+
+/* quick look */
+.ql {
+  --side: 380px;
+  padding: 0; border: 0; color: var(--ink); background: var(--bg); overflow: hidden;
+  width: min(1240px, calc(100vw - 64px)); max-width: none; max-height: none; border-radius: 10px;
+  height: min(calc((min(1240px, 100vw - 64px) - var(--side)) * .75), calc(100vh - 64px));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+}
+.ql::backdrop { background: rgba(8, 8, 8, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ql[open] { animation: ql-in .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ql-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { .ql[open] { animation: none; } }
+.ql-body {
+  display: grid; height: 100%;
+  grid-template-columns: minmax(0, 1fr) var(--side); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "shot bar" "shot side";
+}
+.ql-body:focus { outline: none; }
+.ql-shot { grid-area: shot; position: relative; display: block; background: var(--fill); overflow: hidden; min-height: 0; }
+.ql-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: opacity .2s; }
+.ql-shot img.loading { opacity: 0; }
+.ql-shot .go {
+  position: absolute; right: 14px; bottom: 14px; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(17, 17, 17, .78); color: #fff; opacity: 0; transition: opacity .15s;
+}
+.ql-shot:hover .go, .ql-shot:focus-visible .go { opacity: 1; }
+.ql-bar { grid-area: bar; display: flex; align-items: center; gap: 2px; padding: 12px 12px 0 24px; color: var(--muted); font-size: 13px; }
+.ql-pos { font-variant-numeric: tabular-nums; margin-right: auto; }
+.ql-ico {
+  width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+  font: inherit; font-size: 16px; cursor: pointer; display: grid; place-items: center;
+}
+.ql-ico:hover { background: var(--fill); }
+.ql-ico:disabled { color: var(--line); cursor: default; background: none; }
+.ql-side { grid-area: side; display: flex; flex-direction: column; gap: 18px; padding: 8px 24px 22px; overflow-y: auto; }
+.ql-kicker { margin: 0; color: var(--muted); font-size: 13px; }
+.ql-title { margin: -10px 0 0; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ql-take { margin: 0; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.ql-why { margin: -8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.ql-pal { display: flex; gap: 6px; }
+.ql-sw {
+  flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: copy; color: var(--muted);
+  font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: left;
+}
+.ql-sw i { display: block; height: 36px; border-radius: 5px; margin-bottom: 5px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+.ql-sw:hover { color: var(--ink); }
+.ql-facts { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin: 0; font-size: 13px; align-items: baseline; }
+.ql-facts dt { color: var(--muted); }
+.ql-facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ql-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ql-votes { display: flex; gap: 8px; }
+.ql-votes .btn { flex: 1; justify-content: center; padding: 8px 12px; font-size: 14px; }
+.ql-votes .btn svg { width: 14px; height: 14px; }
+.ql-votes .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ql-keys { margin: auto 0 0; padding-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.ql-keys kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 3px; }
+@media (hover: none) { .ql-keys { display: none; } }
+/* narrower windows: picture on top, text under it, the whole sheet scrolls */
+@media (max-width: 1099px) {
+  .ql { width: min(760px, calc(100vw - 48px)); height: auto; max-height: calc(100dvh - 48px); }
+  .ql-body { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; }
+  .ql-body > * { flex: none; }
+  .ql-bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 8px 8px 20px; }
+  .ql-shot { aspect-ratio: 4 / 3; }
+  .ql-side { overflow: visible; padding: 18px 20px 24px; }
+}
+/* phones: a full-screen sheet */
+@media (max-width: 819px) {
+  .ql { width: 100%; height: 100%; height: 100dvh; max-height: none; border-radius: 0; margin: 0; }
+  .ql-body { height: 100%; max-height: none; }
+  .ql-bar { padding: max(8px, env(safe-area-inset-top)) 8px 8px 16px; }
+  .ql-side { padding: 18px 16px max(28px, env(safe-area-inset-bottom)); }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 100; transform: translate(-50%, 12px);
+  background: var(--ink); color: var(--bg); font-size: 13px; padding: 8px 16px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style></head>
+<body>
+<script>try { if (JSON.parse(localStorage.getItem("dd-key"))) document.body.classList.add("owner"); } catch {}
+if (/[#&]k=/.test(location.hash)) document.body.classList.add("owner");</script>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Design Digest</a>
+    <nav class="nav"><a href="../kniznica.html">Knižnica</a><a class="wide" href="../taxonomia.html">Taxonómia</a></nav>
+    <span class="spacer"></span>
+    <nav class="pager" aria-label="Dni">
+<a href="../d/2026-12-10.html">← Predošlý</a><a href="../d/2026-12-12.html">Ďalší →</a>    </nav>
+  </div>
+</header>
+
+<main class="wrap" data-ql="day">
+  <div class="hero split">
+    <div>
+      <h1>11. decembra 2026</h1>
+      <p>
+        33 vecí z 22 zdrojov, vybral Claude.
+<span class="owner-only">♥ = viac takého, ✕ = už nikdy.</span>      </p>
+      <form class="subscribe visitor-only" id="subscribe" hidden>
+        <input type="email" name="email" required placeholder="tvoj@email.sk" aria-label="Tvoj e-mail" autocomplete="email">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Odoberať</button>
+        <p class="sub-note" id="sub-msg">Každé ráno jeden mail. Odhlásenie jedným klikom, adresu nepoužijeme na nič iné.</p>
+      </form>
+    </div>
+    <div class="theme">
+      <p class="kicker">Téma dňa</p>
+      <p class="theme-text">Písmo a obraz sa rozpadajú na častice, ASCII znaky a bodové mračná, kým vedľa stoja pokojné serifové nadpisy s kurzívou. Napätie medzi rozsypaným pixelom a pevnou editoriálnou mriežkou.</p>
+    </div>
+  </div>
+
+  <nav class="secnav" aria-label="Sekcie">
+    <div class="secnav-in">
+<a href="#vyber">Výber dňa</a><a href="#wow">WOW<span>6</span></a><a href="#web">Web<span>8</span></a><a href="#visual">Vizuál &amp; shots<span>6</span></a><a href="#graphic">Grafika<span>3</span></a><a href="#ui">UI komponenty<span>3</span></a><a href="#type">Typo<span>3</span></a><a href="#product">Produkty<span>3</span></a>      <a href="#saved" id="saved-link" class="owner-only" hidden>Uložené<span id="saved-n"></span></a>
+      <a href="../kniznica.html" class="lib">Knižnica</a>
+      <a href="../taxonomia.html">Taxonómia →</a>
+    </div>
+  </nav>
+
+  <section class="feature" id="vyber">
+    <h2>Výber dňa<small>Grafika</small></h2>
+    <article class="card feature-card" data-section="graphic" data-id="abduzeedo:https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/" data-item='{"date": "2026-12-11", "id": "abduzeedo:https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/34fb79ff9370bc6f0662.jpg", "palette": ["#121c39", "#064afd", "#003ba4", "#c1cbf5", "#8598e1"], "section": "graphic", "source": "Abduzeedo", "take": "\u0164a\u017ek\u00fd extended grotesk sa na\u0165ahuje a stl\u00e1\u010da v rytme \u2014 \u0161\u00edrka p\u00edsma ako anima\u010dn\u00e1 premenn\u00e1", "title": "DEMO 2025: Kinetic Motion Brand Identity by Studio Dumbar", "url": "https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/", "why": "Kinetick\u00fd DESIGN IN MOTION na obr\u00edch obrazovk\u00e1ch stanice"}'>
+  <a class="shot" href="https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/34fb79ff9370bc6f0662.jpg" alt="DEMO 2025: Kinetic Motion Brand Identity by Studio Dumbar" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/" target="_blank" rel="noopener">DEMO 2025: Kinetic Motion Brand Identity by Studio Dumbar</a></h3>
+      <div class="meta">
+        Grafika · Abduzeedo      </div>
+<p class="pick-why">Ťažký extended grotesk, ktorý dýcha v rytme hudby. Sleduj, ako šírka písma funguje ako animačná premenná.</p><p class="why">Ťažký extended grotesk sa naťahuje a stláča v rytme — šírka písma ako animačná premenná</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#121c39" data-hex="#121c39" title="#121c39 · kopírovať" aria-label="Farba #121c39, kopírovať"></button><button class="sw" style="background:#064afd" data-hex="#064afd" title="#064afd · kopírovať" aria-label="Farba #064afd, kopírovať"></button><button class="sw" style="background:#003ba4" data-hex="#003ba4" title="#003ba4 · kopírovať" aria-label="Farba #003ba4, kopírovať"></button><button class="sw" style="background:#c1cbf5" data-hex="#c1cbf5" title="#c1cbf5 · kopírovať" aria-label="Farba #c1cbf5, kopírovať"></button><button class="sw" style="background:#8598e1" data-hex="#8598e1" title="#8598e1 · kopírovať" aria-label="Farba #8598e1, kopírovať"></button></span></div>
+
+      <div class="actions">
+        <a class="btn solid lg" href="https://abduzeedo.com/demo-2025-kinetic-motion-brand-identity-studio-dumbar/" target="_blank" rel="noopener">Otvoriť web ↗</a>
+        <button class="btn lg" type="button" data-look>Rozbor</button>
+        <button class="btn lg" type="button" data-prompt>Kopírovať prompt</button>
+      </div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+
+  </section>
+
+  <section class="block" id="wow">
+    <h2>WOW <small>experimenty &amp; úlety</small><small class="n">6</small></h2>
+    <div class="grid">
+<article class="card" data-section="wow" data-id="codrops:post-108244" data-item='{"author": "Thibault Introvigne", "date": "2026-12-11", "fonts": ["Helvetica Neue", "Cinzel"], "id": "codrops:post-108244", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/596cfcd9655610ebbce9.jpg", "link": "https://tympanus.net/Tutorials/WebGPUGommage", "note": "Three.js \u00b7 TSL", "palette": ["#000000", "#3e3837"], "section": "wow", "source": "Codrops", "take": "Titulok sa rozpadne na \u010derven\u00e9 lupene (TSL \u010dastice) a len potom pust\u00ed do webu \u2014 intro je z\u00e1\u017eitok", "tech": ["Three.js"], "title": "Clair Obscur: Expedition 33 WebGPU Gommage Effect", "url": "https://tympanus.net/codrops/?p=107900", "why": "N\u00e1pis GOMMAGE sa rozpad\u00e1 na \u010derven\u00e9 lupene, WebGPU efekt z hry"}'>
+  <a class="shot" href="https://tympanus.net/codrops/?p=107900" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/596cfcd9655610ebbce9.jpg" alt="Clair Obscur: Expedition 33 WebGPU Gommage Effect" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://tympanus.net/codrops/?p=107900" target="_blank" rel="noopener">Clair Obscur: Expedition 33 WebGPU Gommage Effect</a></h3>
+      <div class="meta">
+        Codrops · Thibault Introvigne · <a href="https://tympanus.net/Tutorials/WebGPUGommage" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Titulok sa rozpadne na červené lupene (TSL častice) a len potom pustí do webu — intro je zážitok</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#000000" data-hex="#000000" title="#000000 · kopírovať" aria-label="Farba #000000, kopírovať"></button><button class="sw" style="background:#3e3837" data-hex="#3e3837" title="#3e3837 · kopírovať" aria-label="Farba #3e3837, kopírovať"></button></span><span class="fonts" title="Helvetica Neue, Cinzel">Helvetica Neue · Cinzel</span></div>
+<div class="tech">Three.js</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="wow" data-id="codrops:post-87291" data-item='{"author": "David Lindkvist", "date": "2026-12-11", "fonts": ["Playfair Display", "Poppins"], "id": "codrops:post-87291", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/3f849c465439f1699e63.jpg", "link": "https://tympanus.net/Tutorials/WebGLLensRefraction", "note": "react \u00b7 React Three Fiber", "palette": ["#ecedef", "#6b66cb", "#bdbde1"], "section": "wow", "source": "Codrops", "take": "Sklenen\u00e1 \u0161o\u0161ovka nad obr\u00edm fialov\u00fdm nadpisom; bez WebGL ostane \u010dist\u00fd text \u2014 efekt ako bonus navrch", "tech": ["Three.js", "Lenis"], "title": "Progressively Enhanced WebGL Lens Refraction", "url": "https://tympanus.net/codrops/2023/10/10/progressively-enhanced-webgl-lens-refraction/", "why": "Sklenen\u00e1 \u0161o\u0161ovka l\u00e1me fialov\u00fa typografiu, d\u00fahov\u00e1 refrakcia pri scrolle"}'>
+  <a class="shot" href="https://tympanus.net/codrops/2023/10/10/progressively-enhanced-webgl-lens-refraction/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/3f849c465439f1699e63.jpg" alt="Progressively Enhanced WebGL Lens Refraction" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://tympanus.net/codrops/2023/10/10/progressively-enhanced-webgl-lens-refraction/" target="_blank" rel="noopener">Progressively Enhanced WebGL Lens Refraction</a></h3>
+      <div class="meta">
+        Codrops · David Lindkvist · <a href="https://tympanus.net/Tutorials/WebGLLensRefraction" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Sklenená šošovka nad obrím fialovým nadpisom; bez WebGL ostane čistý text — efekt ako bonus navrch</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#ecedef" data-hex="#ecedef" title="#ecedef · kopírovať" aria-label="Farba #ecedef, kopírovať"></button><button class="sw" style="background:#6b66cb" data-hex="#6b66cb" title="#6b66cb · kopírovať" aria-label="Farba #6b66cb, kopírovať"></button><button class="sw" style="background:#bdbde1" data-hex="#bdbde1" title="#bdbde1 · kopírovať" aria-label="Farba #bdbde1, kopírovať"></button></span><span class="fonts" title="Playfair Display, Poppins">Playfair Display · Poppins</span></div>
+<div class="tech">Three.js · Lenis</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="wow" data-id="brutalist:ooando.com" data-item='{"date": "2026-12-11", "id": "brutalist:ooando.com", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/5b4484c07321027447b6.jpg", "link": "http://ooando.com", "note": "brutalist", "palette": ["#ffffff", "#0875da", "#ffa545", "#d8cab4", "#434963"], "section": "wow", "source": "Brutalist Websites", "take": "Namiesto hero banneru jedna ilustrovan\u00e1 sc\u00e9na (medve\u010f pri stole) \u2014 web ako izba, kam vst\u00fapi\u0161", "title": "ooando.com", "url": "http://ooando.com", "why": "Ilustrovan\u00fd oran\u017eov\u00fd medve\u010f za modr\u00fdm stolom, hrav\u00fd svet namiesto webu"}'>
+  <a class="shot" href="http://ooando.com" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/5b4484c07321027447b6.jpg" alt="ooando.com" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="http://ooando.com" target="_blank" rel="noopener">ooando.com</a></h3>
+      <div class="meta">
+        Brutalist Websites · <a href="http://ooando.com" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Namiesto hero banneru jedna ilustrovaná scéna (medveď pri stole) — web ako izba, kam vstúpiš</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#ffffff" data-hex="#ffffff" title="#ffffff · kopírovať" aria-label="Farba #ffffff, kopírovať"></button><button class="sw" style="background:#0875da" data-hex="#0875da" title="#0875da · kopírovať" aria-label="Farba #0875da, kopírovať"></button><button class="sw" style="background:#ffa545" data-hex="#ffa545" title="#ffa545 · kopírovať" aria-label="Farba #ffa545, kopírovať"></button><button class="sw" style="background:#d8cab4" data-hex="#d8cab4" title="#d8cab4 · kopírovať" aria-label="Farba #d8cab4, kopírovať"></button><button class="sw" style="background:#434963" data-hex="#434963" title="#434963 · kopírovať" aria-label="Farba #434963, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="wow" data-id="brutalist:liviasatriano.com" data-item='{"date": "2026-12-11", "id": "brutalist:liviasatriano.com", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/dcced1ab23e21fddd0d6.jpg", "link": "http://liviasatriano.com", "note": "brutalist", "palette": ["#ffffff", "#8a8889", "#a4a4a4", "#333333", "#c4c3c4"], "section": "wow", "source": "Brutalist Websites", "take": "Vystrihnut\u00e9 \u010diernobiele postavy okolo \u00fazkeho st\u013apca mono textu, odkazy farebne pod\u010diarknut\u00e9", "title": "liviasatriano.com", "url": "http://liviasatriano.com", "why": "Kol\u00e1\u017e z vystrihnut\u00fdch \u013eud\u00ed a gu\u013ea s okom, zinov\u00fd portf\u00f3lio web"}'>
+  <a class="shot" href="http://liviasatriano.com" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/dcced1ab23e21fddd0d6.jpg" alt="liviasatriano.com" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="http://liviasatriano.com" target="_blank" rel="noopener">liviasatriano.com</a></h3>
+      <div class="meta">
+        Brutalist Websites · <a href="http://liviasatriano.com" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Vystrihnuté čiernobiele postavy okolo úzkeho stĺpca mono textu, odkazy farebne podčiarknuté</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#ffffff" data-hex="#ffffff" title="#ffffff · kopírovať" aria-label="Farba #ffffff, kopírovať"></button><button class="sw" style="background:#8a8889" data-hex="#8a8889" title="#8a8889 · kopírovať" aria-label="Farba #8a8889, kopírovať"></button><button class="sw" style="background:#a4a4a4" data-hex="#a4a4a4" title="#a4a4a4 · kopírovať" aria-label="Farba #a4a4a4, kopírovať"></button><button class="sw" style="background:#333333" data-hex="#333333" title="#333333 · kopírovať" aria-label="Farba #333333, kopírovať"></button><button class="sw" style="background:#c4c3c4" data-hex="#c4c3c4" title="#c4c3c4 · kopírovať" aria-label="Farba #c4c3c4, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="wow" data-id="gsap:https://rekhchandsahu.com/" data-item='{"date": "2026-12-11", "fonts": ["Editorial New", "Neue Montreal", "Supply Mono"], "id": "gsap:https://rekhchandsahu.com/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/7a389f2044c54b957592.jpg", "link": "https://rekhchandsahu.com/", "note": "motion", "palette": ["#fdfdfd", "#0d0d0d", "#a7a7a6"], "section": "wow", "source": "GSAP Showcase", "take": "Kondenzovan\u00fd serif Editorial New v jemnej mrie\u017eke s kr\u00ed\u017eikmi, ikony vo\u013ene rozsypan\u00e9 v bunk\u00e1ch", "tech": ["Lenis"], "title": "Rekhchand Sahu Portfolio", "url": "https://rekhchandsahu.com/", "why": "\u00dazky kondenzovan\u00fd serif mena v jemnej mrie\u017eke s ikonkami"}'>
+  <a class="shot" href="https://rekhchandsahu.com/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/7a389f2044c54b957592.jpg" alt="Rekhchand Sahu Portfolio" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://rekhchandsahu.com/" target="_blank" rel="noopener">Rekhchand Sahu Portfolio</a></h3>
+      <div class="meta">
+        GSAP Showcase · <a href="https://rekhchandsahu.com/" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Kondenzovaný serif Editorial New v jemnej mriežke s krížikmi, ikony voľne rozsypané v bunkách</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#fdfdfd" data-hex="#fdfdfd" title="#fdfdfd · kopírovať" aria-label="Farba #fdfdfd, kopírovať"></button><button class="sw" style="background:#0d0d0d" data-hex="#0d0d0d" title="#0d0d0d · kopírovať" aria-label="Farba #0d0d0d, kopírovať"></button><button class="sw" style="background:#a7a7a6" data-hex="#a7a7a6" title="#a7a7a6 · kopírovať" aria-label="Farba #a7a7a6, kopírovať"></button></span><span class="fonts" title="Editorial New, Neue Montreal, Supply Mono">Editorial New · Neue Montreal · Supply Mono</span></div>
+<div class="tech">Lenis</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="wow" data-id="gsap:https://m0r1m1ch1.com/en/" data-item='{"date": "2026-12-11", "fonts": ["Michroma"], "id": "gsap:https://m0r1m1ch1.com/en/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/0eff159fd9f477fc8b3d.jpg", "link": "https://m0r1m1ch1.com/en/", "note": "motion", "palette": ["#000000", "#001b39", "#6eb2df", "#033c6c"], "section": "wow", "source": "GSAP Showcase", "take": "\u0160irok\u00fd Michroma orezan\u00fd okrajmi na plnej kobaltovej ploche \u2014 meno v\u00e4\u010d\u0161ie ne\u017e obrazovka", "tech": ["Three.js", "Swup"], "title": "MORIMICHI", "url": "https://m0r1m1ch1.com/en/", "why": "\u0160irok\u00fd grotesk MORIMICHI na plnej kobaltovej ploche, odv\u00e1\u017ene jednoduch\u00e9"}'>
+  <a class="shot" href="https://m0r1m1ch1.com/en/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/0eff159fd9f477fc8b3d.jpg" alt="MORIMICHI" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://m0r1m1ch1.com/en/" target="_blank" rel="noopener">MORIMICHI</a></h3>
+      <div class="meta">
+        GSAP Showcase · <a href="https://m0r1m1ch1.com/en/" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Široký Michroma orezaný okrajmi na plnej kobaltovej ploche — meno väčšie než obrazovka</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#000000" data-hex="#000000" title="#000000 · kopírovať" aria-label="Farba #000000, kopírovať"></button><button class="sw" style="background:#001b39" data-hex="#001b39" title="#001b39 · kopírovať" aria-label="Farba #001b39, kopírovať"></button><button class="sw" style="background:#6eb2df" data-hex="#6eb2df" title="#6eb2df · kopírovať" aria-label="Farba #6eb2df, kopírovať"></button><button class="sw" style="background:#033c6c" data-hex="#033c6c" title="#033c6c · kopírovať" aria-label="Farba #033c6c, kopírovať"></button></span><span class="fonts" title="Michroma">Michroma</span></div>
+<div class="tech">Three.js · Swup</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="web">
+    <h2>Web <small>top weby dňa</small><small class="n">8</small></h2>
+    <div class="grid">
+<article class="card" data-section="web" data-id="onepagelove:https://onepagelove.com/?p=93153" data-item='{"date": "2026-12-11", "fonts": ["Instrument Sans"], "id": "onepagelove:https://onepagelove.com/?p=93153", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/870b3b274e135c9ec0b5.jpg", "link": "https://www.kyryloorlov.com/?ref=onepagelove", "palette": ["#060606", "#a0a0a0", "#535352", "#2d2d2c", "#818180"], "section": "web", "source": "One Page Love", "take": "Portr\u00e9t ako 3D bodov\u00e9 mra\u010dno ved\u013ea hust\u00e9ho drobn\u00e9ho textu \u2014 fotka, ktor\u00e1 prezrad\u00ed, \u017ee vie\u0161 k\u00f3d", "tech": ["Next.js", "Three.js"], "title": "Kyrylo Orlov", "url": "https://onepagelove.com/kyrylo-orlov", "why": "Portr\u00e9t z bodov\u00e9ho mra\u010dna ved\u013ea hust\u00e9ho textu, dizajn\u00e9r-in\u017einier"}'>
+  <a class="shot" href="https://onepagelove.com/kyrylo-orlov" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/870b3b274e135c9ec0b5.jpg" alt="Kyrylo Orlov" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://onepagelove.com/kyrylo-orlov" target="_blank" rel="noopener">Kyrylo Orlov</a></h3>
+      <div class="meta">
+        One Page Love · <a href="https://www.kyryloorlov.com/?ref=onepagelove" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Portrét ako 3D bodové mračno vedľa hustého drobného textu — fotka, ktorá prezradí, že vieš kód</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#060606" data-hex="#060606" title="#060606 · kopírovať" aria-label="Farba #060606, kopírovať"></button><button class="sw" style="background:#a0a0a0" data-hex="#a0a0a0" title="#a0a0a0 · kopírovať" aria-label="Farba #a0a0a0, kopírovať"></button><button class="sw" style="background:#535352" data-hex="#535352" title="#535352 · kopírovať" aria-label="Farba #535352, kopírovať"></button><button class="sw" style="background:#2d2d2c" data-hex="#2d2d2c" title="#2d2d2c · kopírovať" aria-label="Farba #2d2d2c, kopírovať"></button><button class="sw" style="background:#818180" data-hex="#818180" title="#818180 · kopírovať" aria-label="Farba #818180, kopírovať"></button></span><span class="fonts" title="Instrument Sans">Instrument Sans</span></div>
+<div class="tech">Next.js · Three.js</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="landbook:103775" data-item='{"date": "2026-12-11", "fonts": ["na NSuper X", "Polar", "polar Mono"], "id": "landbook:103775", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/0cdba3b58fd8a49b1c95.jpg", "link": "https://spade.com/?ref=land-book.com", "palette": ["#f4faee", "#ca753e", "#3d3b2d", "#b4b8ad"], "section": "web", "source": "Land-book", "take": "Rytinov\u00e1 ilustr\u00e1cia na pastelovo zelenom fintech webe, UI karty pl\u00e1vaj\u00fa nad kresbou", "tech": ["Next.js", "WebGL"], "title": "The data \u0026 AI platform for modern finance | Spade", "url": "https://land-book.com/websites/103775-the-data-and-ai-platform-for-modern-finance-spade", "why": "Rytinov\u00e1 ilustr\u00e1cia palmy v pastelovej zelenej, nezvy\u010dajne pre fintech"}'>
+  <a class="shot" href="https://land-book.com/websites/103775-the-data-and-ai-platform-for-modern-finance-spade" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/0cdba3b58fd8a49b1c95.jpg" alt="The data &amp; AI platform for modern finance | Spade" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://land-book.com/websites/103775-the-data-and-ai-platform-for-modern-finance-spade" target="_blank" rel="noopener">The data &amp; AI platform for modern finance | Spade</a></h3>
+      <div class="meta">
+        Land-book · <a href="https://spade.com/?ref=land-book.com" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Rytinová ilustrácia na pastelovo zelenom fintech webe, UI karty plávajú nad kresbou</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#f4faee" data-hex="#f4faee" title="#f4faee · kopírovať" aria-label="Farba #f4faee, kopírovať"></button><button class="sw" style="background:#ca753e" data-hex="#ca753e" title="#ca753e · kopírovať" aria-label="Farba #ca753e, kopírovať"></button><button class="sw" style="background:#3d3b2d" data-hex="#3d3b2d" title="#3d3b2d · kopírovať" aria-label="Farba #3d3b2d, kopírovať"></button><button class="sw" style="background:#b4b8ad" data-hex="#b4b8ad" title="#b4b8ad · kopírovať" aria-label="Farba #b4b8ad, kopírovať"></button></span><span class="fonts" title="na NSuper X, Polar, polar Mono">na NSuper X · Polar · polar Mono</span></div>
+<div class="tech">Next.js · WebGL</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="landbook:103857" data-item='{"date": "2026-12-11", "fonts": ["Apfel Grotezk", "Geist", "Geist Mono"], "id": "landbook:103857", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/e8c959f54eca66b09ce1.jpg", "link": "https://raesocialagency.com/?ref=land-book.com", "palette": ["#6c6359", "#1c1f1e", "#b4ad85", "#8e887d", "#444339"], "section": "web", "source": "Land-book", "take": "Celoplo\u0161n\u00e9 m\u00f3dne foto a kr\u00e1tke verz\u00e1lky Apfel Grotezk iba v rohoch \u2014 stred nech\u00e1\u0161 fotke", "tech": ["GSAP", "ScrollTrigger", "Lenis"], "title": "Rae Social Agency | Social Media \u0026 Creative Melbourne", "url": "https://land-book.com/websites/103857-rae-social-agency-social-media-and-creative-melbourne", "why": "Celostr\u00e1nkov\u00e9 m\u00f3dne foto s textom v rohoch, editori\u00e1lny pocit"}'>
+  <a class="shot" href="https://land-book.com/websites/103857-rae-social-agency-social-media-and-creative-melbourne" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/e8c959f54eca66b09ce1.jpg" alt="Rae Social Agency | Social Media &amp; Creative Melbourne" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://land-book.com/websites/103857-rae-social-agency-social-media-and-creative-melbourne" target="_blank" rel="noopener">Rae Social Agency | Social Media &amp; Creative Melbourne</a></h3>
+      <div class="meta">
+        Land-book · <a href="https://raesocialagency.com/?ref=land-book.com" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Celoplošné módne foto a krátke verzálky Apfel Grotezk iba v rohoch — stred necháš fotke</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#6c6359" data-hex="#6c6359" title="#6c6359 · kopírovať" aria-label="Farba #6c6359, kopírovať"></button><button class="sw" style="background:#1c1f1e" data-hex="#1c1f1e" title="#1c1f1e · kopírovať" aria-label="Farba #1c1f1e, kopírovať"></button><button class="sw" style="background:#b4ad85" data-hex="#b4ad85" title="#b4ad85 · kopírovať" aria-label="Farba #b4ad85, kopírovať"></button><button class="sw" style="background:#8e887d" data-hex="#8e887d" title="#8e887d · kopírovať" aria-label="Farba #8e887d, kopírovať"></button><button class="sw" style="background:#444339" data-hex="#444339" title="#444339 · kopírovať" aria-label="Farba #444339, kopírovať"></button></span><span class="fonts" title="Apfel Grotezk, Geist, Geist Mono">Apfel Grotezk · Geist · Geist Mono</span></div>
+<div class="tech">GSAP · ScrollTrigger · Lenis</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="awwwards:monument" data-item='{"date": "2026-12-11", "id": "awwwards:monument", "image": "https://www.awwwards.com/awards/submissions/2026/10/6acf4c09dbb80829083894.png", "note": "SOTD", "section": "web", "source": "Awwwards", "take": "N\u00e1h\u013ead ch\u00fdba \u2014 pozri live web Monument, k\u00fdm ho zarad\u00ed\u0161; bez obr\u00e1zka niet \u010do kradn\u00fa\u0165", "title": "Monument", "url": "https://www.awwwards.com/sites/monument", "why": "N\u00e1h\u013ead sa nena\u010d\u00edtal, Awwwards SOTD pod\u013ea n\u00e1zvu"}'>
+  <a class="shot" href="https://www.awwwards.com/sites/monument" target="_blank" rel="noopener">
+    <img src="https://www.awwwards.com/awards/submissions/2026/10/6acf4c09dbb80829083894.png" alt="Monument" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.awwwards.com/sites/monument" target="_blank" rel="noopener">Monument</a></h3>
+      <div class="meta">
+        Awwwards      </div>
+<p class="why">Náhľad chýba — pozri live web Monument, kým ho zaradíš; bez obrázka niet čo kradnúť</p>      
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="bestwebsite:sites/sotd/2026/12/10/viget" data-item='{"author": "Viget", "date": "2026-12-11", "id": "bestwebsite:sites/sotd/2026/12/10/viget", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/fa006e5191ce0907f485.jpg", "palette": ["#fffef9", "#0e0e0e", "#a7a8a7", "#606162", "#d8d8d4"], "section": "web", "source": "Best Website Gallery", "take": "Kurz\u00edva len na k\u013e\u00fa\u010dov\u00fdch slov\u00e1ch serifov\u00e9ho nadpisu \u2014 jeden rez dod\u00e1 hlas bez novej farby", "title": "Viget", "url": "https://bestwebsite.gallery/sites/sotd/2026/12/10/viget", "why": "Kurz\u00edvny serif v nadpise agent\u00fary, inak bezpe\u010dn\u00fd layout"}'>
+  <a class="shot" href="https://bestwebsite.gallery/sites/sotd/2026/12/10/viget" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/fa006e5191ce0907f485.jpg" alt="Viget" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://bestwebsite.gallery/sites/sotd/2026/12/10/viget" target="_blank" rel="noopener">Viget</a></h3>
+      <div class="meta">
+        Best Website Gallery · Viget      </div>
+<p class="why">Kurzíva len na kľúčových slovách serifového nadpisu — jeden rez dodá hlas bez novej farby</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#fffef9" data-hex="#fffef9" title="#fffef9 · kopírovať" aria-label="Farba #fffef9, kopírovať"></button><button class="sw" style="background:#0e0e0e" data-hex="#0e0e0e" title="#0e0e0e · kopírovať" aria-label="Farba #0e0e0e, kopírovať"></button><button class="sw" style="background:#a7a8a7" data-hex="#a7a8a7" title="#a7a8a7 · kopírovať" aria-label="Farba #a7a8a7, kopírovať"></button><button class="sw" style="background:#606162" data-hex="#606162" title="#606162 · kopírovať" aria-label="Farba #606162, kopírovať"></button><button class="sw" style="background:#d8d8d4" data-hex="#d8d8d4" title="#d8d8d4 · kopírovať" aria-label="Farba #d8d8d4, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="landbook:103980" data-item='{"date": "2026-12-11", "fonts": ["Geist", "stk Bureau Serif", "Geist Mono"], "id": "landbook:103980", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/422d1bc7b79e304b1759.jpg", "link": "https://www.replay.ai/?ref=land-book.com", "palette": ["#f2f2f2", "#c9cfd2", "#6a6f72"], "section": "web", "source": "Land-book", "take": "Bureau Serif nadpis nad izometrickou vrstvou UI, ktor\u00e1 sa str\u00e1ca do bielej \u2014 produkt ako krajina", "tech": ["Next.js"], "title": "Replay | Data as Growth Capital", "url": "https://land-book.com/websites/103980-replay-data-as-growth-capital", "why": "Serifov\u00fd nadpis a izometrick\u00fd diagram d\u00e1t, decentn\u00e9"}'>
+  <a class="shot" href="https://land-book.com/websites/103980-replay-data-as-growth-capital" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/422d1bc7b79e304b1759.jpg" alt="Replay | Data as Growth Capital" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://land-book.com/websites/103980-replay-data-as-growth-capital" target="_blank" rel="noopener">Replay | Data as Growth Capital</a></h3>
+      <div class="meta">
+        Land-book · <a href="https://www.replay.ai/?ref=land-book.com" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Bureau Serif nadpis nad izometrickou vrstvou UI, ktorá sa stráca do bielej — produkt ako krajina</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#f2f2f2" data-hex="#f2f2f2" title="#f2f2f2 · kopírovať" aria-label="Farba #f2f2f2, kopírovať"></button><button class="sw" style="background:#c9cfd2" data-hex="#c9cfd2" title="#c9cfd2 · kopírovať" aria-label="Farba #c9cfd2, kopírovať"></button><button class="sw" style="background:#6a6f72" data-hex="#6a6f72" title="#6a6f72 · kopírovať" aria-label="Farba #6a6f72, kopírovať"></button></span><span class="fonts" title="Geist, stk Bureau Serif, Geist Mono">Geist · stk Bureau Serif · Geist Mono</span></div>
+<div class="tech">Next.js</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="darkdesign:open-ai" data-item='{"date": "2026-12-11", "fonts": ["OpenAI Sans"], "id": "darkdesign:open-ai", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/a3da9f82bb61fa45eb62.jpg", "link": "https://openai.com/", "note": "dark UI", "palette": ["#ffffff", "#080d1c", "#2d2827", "#8e8179", "#5b3c2a"], "section": "web", "source": "Dark.design", "take": "Cel\u00fd hero je jedno vstupn\u00e9 pole s n\u00e1vrhmi pod n\u00edm \u2014 produkt si vysk\u00fa\u0161a\u0161 sk\u00f4r, ne\u017e \u010d\u00edta\u0161", "tech": ["Next.js"], "title": "Open AI", "url": "https://dark.design/site/open-ai", "why": "\u010cierne pole s chatov\u00fdm vstupom, minimum dizajnu"}'>
+  <a class="shot" href="https://dark.design/site/open-ai" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/a3da9f82bb61fa45eb62.jpg" alt="Open AI" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://dark.design/site/open-ai" target="_blank" rel="noopener">Open AI</a></h3>
+      <div class="meta">
+        Dark.design · <a href="https://openai.com/" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Celý hero je jedno vstupné pole s návrhmi pod ním — produkt si vyskúšaš skôr, než čítaš</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#ffffff" data-hex="#ffffff" title="#ffffff · kopírovať" aria-label="Farba #ffffff, kopírovať"></button><button class="sw" style="background:#080d1c" data-hex="#080d1c" title="#080d1c · kopírovať" aria-label="Farba #080d1c, kopírovať"></button><button class="sw" style="background:#2d2827" data-hex="#2d2827" title="#2d2827 · kopírovať" aria-label="Farba #2d2827, kopírovať"></button><button class="sw" style="background:#8e8179" data-hex="#8e8179" title="#8e8179 · kopírovať" aria-label="Farba #8e8179, kopírovať"></button><button class="sw" style="background:#5b3c2a" data-hex="#5b3c2a" title="#5b3c2a · kopírovať" aria-label="Farba #5b3c2a, kopírovať"></button></span><span class="fonts" title="OpenAI Sans">OpenAI Sans</span></div>
+<div class="tech">Next.js</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="web" data-id="darkdesign:hayden-bleasel" data-item='{"date": "2026-12-11", "fonts": ["Soehne"], "id": "darkdesign:hayden-bleasel", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/7f6cf474aa4e724ad509.jpg", "link": "https://www.haydenbleasel.com/", "note": "dark UI", "palette": ["#090909", "#393837", "#5f5e5d"], "section": "web", "source": "Dark.design", "take": "\u017divotopis ako changelog: firma, rola, rozsah d\u00e1tumov vpravo, tenk\u00e9 linky medzi z\u00e1znamami", "tech": ["Astro"], "title": "Hayden Bleasel", "url": "https://dark.design/site/hayden-bleasel", "why": "Tmav\u00fd textov\u00fd \u017eivotopis so serifom, bez vizu\u00e1lnej idey"}'>
+  <a class="shot" href="https://dark.design/site/hayden-bleasel" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/7f6cf474aa4e724ad509.jpg" alt="Hayden Bleasel" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://dark.design/site/hayden-bleasel" target="_blank" rel="noopener">Hayden Bleasel</a></h3>
+      <div class="meta">
+        Dark.design · <a href="https://www.haydenbleasel.com/" target="_blank" rel="noopener">web ↗</a>      </div>
+<p class="why">Životopis ako changelog: firma, rola, rozsah dátumov vpravo, tenké linky medzi záznamami</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#090909" data-hex="#090909" title="#090909 · kopírovať" aria-label="Farba #090909, kopírovať"></button><button class="sw" style="background:#393837" data-hex="#393837" title="#393837 · kopírovať" aria-label="Farba #393837, kopírovať"></button><button class="sw" style="background:#5f5e5d" data-hex="#5f5e5d" title="#5f5e5d · kopírovať" aria-label="Farba #5f5e5d, kopírovať"></button></span><span class="fonts" title="Soehne">Soehne</span></div>
+<div class="tech">Astro</div>
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="visual">
+    <h2>Vizuál &amp; shots<small class="n">6</small></h2>
+    <div class="grid">
+<article class="card" data-section="visual" data-id="dribbble:27906314" data-item='{"author": "Nixtio", "date": "2026-12-11", "id": "dribbble:27906314", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/67d0c4eb55cc4fc5823b.jpg", "note": "\u2665 157 \u00b7 \ud83d\udc41 13.7k", "palette": ["#a7a7a7", "#d9dad5", "#282322", "#574034", "#806351"], "section": "visual", "source": "Dribbble", "take": "Satelitn\u00e1 3D mapa ter\u00e9nu ako pozadie dashboardu, karty s m\u00e4kk\u00fdm r\u00e1diusom nad \u0148ou", "title": "Bike Rental Web Dashboard", "url": "https://dribbble.com/shots/27906314-Bike-Rental-Web-Dashboard", "why": "Dashboard na po\u017ei\u010danie bicyklov s 3D mapou ter\u00e9nu a m\u00e4kk\u00fdmi kartami"}'>
+  <a class="shot" href="https://dribbble.com/shots/27906314-Bike-Rental-Web-Dashboard" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/67d0c4eb55cc4fc5823b.jpg" alt="Bike Rental Web Dashboard" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://dribbble.com/shots/27906314-Bike-Rental-Web-Dashboard" target="_blank" rel="noopener">Bike Rental Web Dashboard</a></h3>
+      <div class="meta">
+        Dribbble · Nixtio      </div>
+<p class="why">Satelitná 3D mapa terénu ako pozadie dashboardu, karty s mäkkým rádiusom nad ňou</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#a7a7a7" data-hex="#a7a7a7" title="#a7a7a7 · kopírovať" aria-label="Farba #a7a7a7, kopírovať"></button><button class="sw" style="background:#d9dad5" data-hex="#d9dad5" title="#d9dad5 · kopírovať" aria-label="Farba #d9dad5, kopírovať"></button><button class="sw" style="background:#282322" data-hex="#282322" title="#282322 · kopírovať" aria-label="Farba #282322, kopírovať"></button><button class="sw" style="background:#574034" data-hex="#574034" title="#574034 · kopírovať" aria-label="Farba #574034, kopírovať"></button><button class="sw" style="background:#806351" data-hex="#806351" title="#806351 · kopírovať" aria-label="Farba #806351, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="visual" data-id="godly:pssq4er" data-item='{"date": "2026-12-11", "id": "godly:pssq4er", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/f7971a4484471e30397b.jpg", "palette": ["#000000", "#201d1e", "#504e4f"], "section": "visual", "source": "Godly", "take": "Telo tvora poskladan\u00e9 z ASCII znakov a iskier na \u010diernej \u2014 znaky ako text\u00fara, nie text", "title": "Worm", "url": "https://godly.website/i/pssq4er-worm-motion-study", "why": "\u010cerv z trblietav\u00fdch ASCII znakov a hviezd na \u010diernom"}'>
+  <a class="shot" href="https://godly.website/i/pssq4er-worm-motion-study" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/f7971a4484471e30397b.jpg" alt="Worm" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://godly.website/i/pssq4er-worm-motion-study" target="_blank" rel="noopener">Worm</a></h3>
+      <div class="meta">
+        Godly      </div>
+<p class="why">Telo tvora poskladané z ASCII znakov a iskier na čiernej — znaky ako textúra, nie text</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#000000" data-hex="#000000" title="#000000 · kopírovať" aria-label="Farba #000000, kopírovať"></button><button class="sw" style="background:#201d1e" data-hex="#201d1e" title="#201d1e · kopírovať" aria-label="Farba #201d1e, kopírovať"></button><button class="sw" style="background:#504e4f" data-hex="#504e4f" title="#504e4f · kopírovať" aria-label="Farba #504e4f, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="visual" data-id="dribbble:27961792" data-item='{"author": "Type08 (Alen Pavlovic)", "date": "2026-12-11", "id": "dribbble:27961792", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/9d88d1e0f812b2dcec2f.jpg", "note": "\u2665 140 \u00b7 \ud83d\udc41 26.7k", "palette": ["#bbb6bd", "#b9b9f5", "#66686d", "#1c1c1c", "#493d36"], "section": "visual", "source": "Dribbble", "take": "Vrstevnice mapy vp\u00edsan\u00e9 do parohov \u2014 logo nesie inform\u00e1ciu o trase, nie len zviera", "title": "TGCMA 2027 Logo", "url": "https://dribbble.com/shots/27961792-TGCMA-2027-Logo", "why": "Karibu so zemepisn\u00fdmi vrstevnicami v parohoch, hrav\u00e9 logo"}'>
+  <a class="shot" href="https://dribbble.com/shots/27961792-TGCMA-2027-Logo" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/9d88d1e0f812b2dcec2f.jpg" alt="TGCMA 2027 Logo" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://dribbble.com/shots/27961792-TGCMA-2027-Logo" target="_blank" rel="noopener">TGCMA 2027 Logo</a></h3>
+      <div class="meta">
+        Dribbble · Type08 (Alen Pavlovic)      </div>
+<p class="why">Vrstevnice mapy vpísané do parohov — logo nesie informáciu o trase, nie len zviera</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#bbb6bd" data-hex="#bbb6bd" title="#bbb6bd · kopírovať" aria-label="Farba #bbb6bd, kopírovať"></button><button class="sw" style="background:#b9b9f5" data-hex="#b9b9f5" title="#b9b9f5 · kopírovať" aria-label="Farba #b9b9f5, kopírovať"></button><button class="sw" style="background:#66686d" data-hex="#66686d" title="#66686d · kopírovať" aria-label="Farba #66686d, kopírovať"></button><button class="sw" style="background:#1c1c1c" data-hex="#1c1c1c" title="#1c1c1c · kopírovať" aria-label="Farba #1c1c1c, kopírovať"></button><button class="sw" style="background:#493d36" data-hex="#493d36" title="#493d36 · kopírovať" aria-label="Farba #493d36, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="visual" data-id="dribbble:27830308" data-item='{"author": "Samuel Oktavianus", "date": "2026-12-11", "id": "dribbble:27830308", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/6b0ff476a984dd3e15f0.jpg", "note": "\u2665 168 \u00b7 \ud83d\udc41 11.2k", "palette": ["#9e72e0", "#71e9d9", "#f7f7fb", "#b8a7c8", "#cecfde"], "section": "visual", "source": "Dribbble", "take": "Fialov\u00e9 sekcie s tenk\u00fdmi mikrofluidn\u00fdmi linkami ako vzor \u2014 diagram produktu je z\u00e1rove\u0148 dekor", "title": "Tismera: Liver-on-Chip for Drug Safety - Landing Page Website", "url": "https://dribbble.com/shots/27830308-Tismera-Liver-on-Chip-for-Drug-Safety-Landing-Page-Website", "why": "\u010cip s org\u00e1nom v ruke a fialov\u00e9 sekcie, ako liked ordivalabs"}'>
+  <a class="shot" href="https://dribbble.com/shots/27830308-Tismera-Liver-on-Chip-for-Drug-Safety-Landing-Page-Website" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/6b0ff476a984dd3e15f0.jpg" alt="Tismera: Liver-on-Chip for Drug Safety - Landing Page Website" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://dribbble.com/shots/27830308-Tismera-Liver-on-Chip-for-Drug-Safety-Landing-Page-Website" target="_blank" rel="noopener">Tismera: Liver-on-Chip for Drug Safety - Landing Page Website</a></h3>
+      <div class="meta">
+        Dribbble · Samuel Oktavianus      </div>
+<p class="why">Fialové sekcie s tenkými mikrofluidnými linkami ako vzor — diagram produktu je zároveň dekor</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#9e72e0" data-hex="#9e72e0" title="#9e72e0 · kopírovať" aria-label="Farba #9e72e0, kopírovať"></button><button class="sw" style="background:#71e9d9" data-hex="#71e9d9" title="#71e9d9 · kopírovať" aria-label="Farba #71e9d9, kopírovať"></button><button class="sw" style="background:#f7f7fb" data-hex="#f7f7fb" title="#f7f7fb · kopírovať" aria-label="Farba #f7f7fb, kopírovať"></button><button class="sw" style="background:#b8a7c8" data-hex="#b8a7c8" title="#b8a7c8 · kopírovať" aria-label="Farba #b8a7c8, kopírovať"></button><button class="sw" style="background:#cecfde" data-hex="#cecfde" title="#cecfde · kopírovať" aria-label="Farba #cecfde, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="visual" data-id="godly:e4rl7q4" data-item='{"date": "2026-12-11", "id": "godly:e4rl7q4", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/6e15ec5449fa528d1df0.jpg", "palette": ["#fafafa"], "section": "visual", "source": "Godly", "take": "N\u00e1h\u013ead pr\u00e1zdny \u2014 na bannery sk\u00fas zopakova\u0165 gradient + 1 \u010d\u00edslo + CTA, ale overi si origin\u00e1l", "title": "Dashboard Banners", "url": "https://godly.website/i/e4rl7q4-dashboard-banner-component", "why": "N\u00e1h\u013ead pr\u00e1zdny, bannery pre dashboard pod\u013ea n\u00e1zvu"}'>
+  <a class="shot" href="https://godly.website/i/e4rl7q4-dashboard-banner-component" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/6e15ec5449fa528d1df0.jpg" alt="Dashboard Banners" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://godly.website/i/e4rl7q4-dashboard-banner-component" target="_blank" rel="noopener">Dashboard Banners</a></h3>
+      <div class="meta">
+        Godly      </div>
+<p class="why">Náhľad prázdny — na bannery skús zopakovať gradient + 1 číslo + CTA, ale overi si originál</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#fafafa" data-hex="#fafafa" title="#fafafa · kopírovať" aria-label="Farba #fafafa, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="visual" data-id="godly:3bnljst" data-item='{"date": "2026-12-11", "id": "godly:3bnljst", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/0f547a477b1c95f76381.jpg", "palette": ["#010101"], "section": "visual", "source": "Godly", "take": "Cifern\u00edk takmer spl\u00fdva s \u010diernou, svieti len ru\u010di\u010dka \u2014 tich\u00fd ambientn\u00fd pohyb do pozadia", "title": "Animated Clock", "url": "https://godly.website/i/3bnljst-animated-clock-motion-study", "why": "Takmer nevidite\u013en\u00e9 tmav\u00e9 hodiny, n\u00e1h\u013ead m\u00e1lo ukazuje"}'>
+  <a class="shot" href="https://godly.website/i/3bnljst-animated-clock-motion-study" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/0f547a477b1c95f76381.jpg" alt="Animated Clock" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://godly.website/i/3bnljst-animated-clock-motion-study" target="_blank" rel="noopener">Animated Clock</a></h3>
+      <div class="meta">
+        Godly      </div>
+<p class="why">Ciferník takmer splýva s čiernou, svieti len ručička — tichý ambientný pohyb do pozadia</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#010101" data-hex="#010101" title="#010101 · kopírovať" aria-label="Farba #010101, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="graphic">
+    <h2>Grafika <small>identita, plagáty, štúdiá</small><small class="n">3</small></h2>
+    <div class="grid">
+<article class="card" data-section="graphic" data-id="abduzeedo:https://abduzeedo.com/yellowcyans-packaging-design-angelcode-fragrances/" data-item='{"date": "2026-12-11", "id": "abduzeedo:https://abduzeedo.com/yellowcyans-packaging-design-angelcode-fragrances/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/5eeed3244e655b38e7f4.jpg", "palette": ["#b7b9c1", "#9fa1a9", "#101013", "#d7d6d7", "#8b735c"], "section": "graphic", "source": "Abduzeedo", "take": "Chr\u00f3m ved\u013ea medu, \u0161afranu a citr\u00f3novej k\u00f4ry \u2014 suroviny v\u00f4ne foten\u00e9 ako tekut\u00fd materi\u00e1l", "title": "YellowCyan\u2019s Packaging Design for ANGELCODE Fragrances", "url": "https://abduzeedo.com/yellowcyans-packaging-design-angelcode-fragrances/", "why": "Chr\u00f3mov\u00fd flak\u00f3n obte\u010den\u00fd medom a \u0161afranom, zmyslov\u00e9 foto"}'>
+  <a class="shot" href="https://abduzeedo.com/yellowcyans-packaging-design-angelcode-fragrances/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/5eeed3244e655b38e7f4.jpg" alt="YellowCyan’s Packaging Design for ANGELCODE Fragrances" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://abduzeedo.com/yellowcyans-packaging-design-angelcode-fragrances/" target="_blank" rel="noopener">YellowCyan’s Packaging Design for ANGELCODE Fragrances</a></h3>
+      <div class="meta">
+        Abduzeedo      </div>
+<p class="why">Chróm vedľa medu, šafranu a citrónovej kôry — suroviny vône fotené ako tekutý materiál</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#b7b9c1" data-hex="#b7b9c1" title="#b7b9c1 · kopírovať" aria-label="Farba #b7b9c1, kopírovať"></button><button class="sw" style="background:#9fa1a9" data-hex="#9fa1a9" title="#9fa1a9 · kopírovať" aria-label="Farba #9fa1a9, kopírovať"></button><button class="sw" style="background:#101013" data-hex="#101013" title="#101013 · kopírovať" aria-label="Farba #101013, kopírovať"></button><button class="sw" style="background:#d7d6d7" data-hex="#d7d6d7" title="#d7d6d7 · kopírovať" aria-label="Farba #d7d6d7, kopírovať"></button><button class="sw" style="background:#8b735c" data-hex="#8b735c" title="#8b735c · kopírovať" aria-label="Farba #8b735c, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="graphic" data-id="abduzeedo:https://abduzeedo.com/norrin-brand-identity-masterclass-murmuration/" data-item='{"date": "2026-12-11", "id": "abduzeedo:https://abduzeedo.com/norrin-brand-identity-masterclass-murmuration/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/53f6118df6f11c976a8d.jpg", "palette": ["#d28468", "#636479", "#c7bebd", "#b1a3a1", "#403e56"], "section": "graphic", "source": "Abduzeedo", "take": "Krajina z trojuholn\u00edkovej siete v oran\u017eovej a modrej \u2014 d\u00e1ta roja ako 3D reli\u00e9f zna\u010dky", "title": "Norrin Brand Identity Is a Masterclass in Murmuration", "url": "https://abduzeedo.com/norrin-brand-identity-masterclass-murmuration/", "why": "Oran\u017eov\u00e1 krajina z trojuholn\u00edkovej siete ako roj vt\u00e1kov"}'>
+  <a class="shot" href="https://abduzeedo.com/norrin-brand-identity-masterclass-murmuration/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/53f6118df6f11c976a8d.jpg" alt="Norrin Brand Identity Is a Masterclass in Murmuration" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://abduzeedo.com/norrin-brand-identity-masterclass-murmuration/" target="_blank" rel="noopener">Norrin Brand Identity Is a Masterclass in Murmuration</a></h3>
+      <div class="meta">
+        Abduzeedo      </div>
+<p class="why">Krajina z trojuholníkovej siete v oranžovej a modrej — dáta roja ako 3D reliéf značky</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#d28468" data-hex="#d28468" title="#d28468 · kopírovať" aria-label="Farba #d28468, kopírovať"></button><button class="sw" style="background:#636479" data-hex="#636479" title="#636479 · kopírovať" aria-label="Farba #636479, kopírovať"></button><button class="sw" style="background:#c7bebd" data-hex="#c7bebd" title="#c7bebd · kopírovať" aria-label="Farba #c7bebd, kopírovať"></button><button class="sw" style="background:#b1a3a1" data-hex="#b1a3a1" title="#b1a3a1 · kopírovať" aria-label="Farba #b1a3a1, kopírovať"></button><button class="sw" style="background:#403e56" data-hex="#403e56" title="#403e56 · kopírovať" aria-label="Farba #403e56, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="graphic" data-id="abduzeedo:https://abduzeedo.com/book-design-bedows-wraparound-cover-ha-en-nice-dag/" data-item='{"date": "2026-12-11", "id": "abduzeedo:https://abduzeedo.com/book-design-bedows-wraparound-cover-ha-en-nice-dag/", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/fefaee976a831a370389.jpg", "palette": ["#1b2528", "#0b0b0d", "#4a6570", "#96a0a8", "#3d4a4e"], "section": "graphic", "source": "Abduzeedo", "take": "Foto oby\u010dajnej igelitky obto\u010den\u00e9 cez cel\u00fa ob\u00e1lku \u2014 kniha vyzer\u00e1 ako vec, ktor\u00fa nesie\u0161", "title": "Book Design: Bedow\u2019s Wraparound Cover for Ha en nice dag", "url": "https://abduzeedo.com/book-design-bedows-wraparound-cover-ha-en-nice-dag/", "why": "Ob\u00e1lka s fotkou igelitky obto\u010den\u00e1 okolo knihy, vtipn\u00fd n\u00e1pad"}'>
+  <a class="shot" href="https://abduzeedo.com/book-design-bedows-wraparound-cover-ha-en-nice-dag/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/fefaee976a831a370389.jpg" alt="Book Design: Bedow’s Wraparound Cover for Ha en nice dag" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://abduzeedo.com/book-design-bedows-wraparound-cover-ha-en-nice-dag/" target="_blank" rel="noopener">Book Design: Bedow’s Wraparound Cover for Ha en nice dag</a></h3>
+      <div class="meta">
+        Abduzeedo      </div>
+<p class="why">Foto obyčajnej igelitky obtočené cez celú obálku — kniha vyzerá ako vec, ktorú nesieš</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#1b2528" data-hex="#1b2528" title="#1b2528 · kopírovať" aria-label="Farba #1b2528, kopírovať"></button><button class="sw" style="background:#0b0b0d" data-hex="#0b0b0d" title="#0b0b0d · kopírovať" aria-label="Farba #0b0b0d, kopírovať"></button><button class="sw" style="background:#4a6570" data-hex="#4a6570" title="#4a6570 · kopírovať" aria-label="Farba #4a6570, kopírovať"></button><button class="sw" style="background:#96a0a8" data-hex="#96a0a8" title="#96a0a8 · kopírovať" aria-label="Farba #96a0a8, kopírovať"></button><button class="sw" style="background:#3d4a4e" data-hex="#3d4a4e" title="#3d4a4e · kopírovať" aria-label="Farba #3d4a4e, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="ui">
+    <h2>UI komponenty<small class="n">3</small></h2>
+    <div class="grid">
+<article class="card" data-section="ui" data-id="inspora:upgrade-to-pro" data-item='{"author": "Jib", "date": "2026-12-11", "id": "inspora:upgrade-to-pro", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/acfc5431a0f1e5b64c8e.jpg", "note": "motion", "palette": ["#f1f1f1"], "section": "ui", "source": "Inspora", "take": "N\u00e1h\u013ead pr\u00e1zdny \u2014 pri upgrade CTA animuj iba zmenu stavu tla\u010didla, nie cel\u00fa kartu", "title": "Upgrade to Pro", "url": "https://www.inspora.design/posts/upgrade-to-pro", "why": "N\u00e1h\u013ead pr\u00e1zdny, upgrade CTA mikrointerakcia"}'>
+  <a class="shot" href="https://www.inspora.design/posts/upgrade-to-pro" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/acfc5431a0f1e5b64c8e.jpg" alt="Upgrade to Pro" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.inspora.design/posts/upgrade-to-pro" target="_blank" rel="noopener">Upgrade to Pro</a></h3>
+      <div class="meta">
+        Inspora · Jib      </div>
+<p class="why">Náhľad prázdny — pri upgrade CTA animuj iba zmenu stavu tlačidla, nie celú kartu</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#f1f1f1" data-hex="#f1f1f1" title="#f1f1f1 · kopírovať" aria-label="Farba #f1f1f1, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="ui" data-id="21st:designali-in/gradient-wave" data-item='{"author": "designali-in", "date": "2026-12-11", "id": "21st:designali-in/gradient-wave", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/9aa586b34d405da8f38c.jpg", "note": "background \u00b7 \u2661 769", "palette": ["#67bdf3", "#feffff", "#9bd6f7", "#c5e8fb", "#5092bc"], "section": "ui", "source": "21st.dev", "take": "Pomaly vlniaci sa modro-biely gradient za \u010diernym nadpisom \u2014 pohyb bez jedin\u00e9ho objektu", "title": "Gradient Wave", "url": "https://21st.dev/@designali-in/components/gradient-wave"}'>
+  <a class="shot" href="https://21st.dev/@designali-in/components/gradient-wave" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/9aa586b34d405da8f38c.jpg" alt="Gradient Wave" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://21st.dev/@designali-in/components/gradient-wave" target="_blank" rel="noopener">Gradient Wave</a></h3>
+      <div class="meta">
+        21st.dev · designali-in      </div>
+<p class="why">Pomaly vlniaci sa modro-biely gradient za čiernym nadpisom — pohyb bez jediného objektu</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#67bdf3" data-hex="#67bdf3" title="#67bdf3 · kopírovať" aria-label="Farba #67bdf3, kopírovať"></button><button class="sw" style="background:#feffff" data-hex="#feffff" title="#feffff · kopírovať" aria-label="Farba #feffff, kopírovať"></button><button class="sw" style="background:#9bd6f7" data-hex="#9bd6f7" title="#9bd6f7 · kopírovať" aria-label="Farba #9bd6f7, kopírovať"></button><button class="sw" style="background:#c5e8fb" data-hex="#c5e8fb" title="#c5e8fb · kopírovať" aria-label="Farba #c5e8fb, kopírovať"></button><button class="sw" style="background:#5092bc" data-hex="#5092bc" title="#5092bc · kopírovať" aria-label="Farba #5092bc, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="ui" data-id="inspora:splitting-the-bill2" data-item='{"author": "Satya", "date": "2026-12-11", "id": "inspora:splitting-the-bill2", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/6aa47f967a733acbb5bb.jpg", "note": "motion", "palette": ["#d4d4d4", "#ffffff", "#999a9b", "#000000", "#bebcbb"], "section": "ui", "source": "Inspora", "take": "Mal\u00e9 pill tla\u010didlo \u201e+ Split\u201c priamo pri transakcii \u2014 akcia tam, kde vznikne potreba", "title": "Splitting the bill", "url": "https://www.inspora.design/posts/splitting-the-bill2", "why": "Krypto pe\u0148a\u017eenka s tla\u010didlom Split, be\u017en\u00e9 mikrointerakcie"}'>
+  <a class="shot" href="https://www.inspora.design/posts/splitting-the-bill2" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/6aa47f967a733acbb5bb.jpg" alt="Splitting the bill" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.inspora.design/posts/splitting-the-bill2" target="_blank" rel="noopener">Splitting the bill</a></h3>
+      <div class="meta">
+        Inspora · Satya      </div>
+<p class="why">Malé pill tlačidlo „+ Split“ priamo pri transakcii — akcia tam, kde vznikne potreba</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#d4d4d4" data-hex="#d4d4d4" title="#d4d4d4 · kopírovať" aria-label="Farba #d4d4d4, kopírovať"></button><button class="sw" style="background:#ffffff" data-hex="#ffffff" title="#ffffff · kopírovať" aria-label="Farba #ffffff, kopírovať"></button><button class="sw" style="background:#999a9b" data-hex="#999a9b" title="#999a9b · kopírovať" aria-label="Farba #999a9b, kopírovať"></button><button class="sw" style="background:#000000" data-hex="#000000" title="#000000 · kopírovať" aria-label="Farba #000000, kopírovať"></button><button class="sw" style="background:#bebcbb" data-hex="#bebcbb" title="#bebcbb · kopírovať" aria-label="Farba #bebcbb, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="type">
+    <h2>Typo <small>písmo v praxi</small><small class="n">3</small></h2>
+    <div class="grid">
+<article class="card" data-section="type" data-id="fontsinuse:81339" data-item='{"author": "Ace of Hearts, Andr\u00e9 Mezzomo", "date": "2026-12-11", "fonts": ["Electric Blue"], "id": "fontsinuse:81339", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/475bad6d6d5e5151f8d7.jpg", "note": "2026", "palette": ["#eaeaea", "#57aeed", "#0b0b0b", "#515d72", "#b5c8d9"], "section": "type", "source": "Fonts In Use", "take": "Pixelov\u00fd Electric Blue na mrie\u017eke odpovie \u00e1no/nie ve\u013ek\u00fdm p\u00edsmom, rozpis d\u00e1t a\u017e pod t\u00fdm", "title": "Can I take a shower today?", "url": "https://fontsinuse.com/uses/81339/can-i-take-a-shower-today", "why": "Pixelov\u00fd font hl\u00e1si vodn\u00fd rozpo\u010det sprchy zjeden\u00fd AI, satira"}'>
+  <a class="shot" href="https://fontsinuse.com/uses/81339/can-i-take-a-shower-today" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/475bad6d6d5e5151f8d7.jpg" alt="Can I take a shower today?" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://fontsinuse.com/uses/81339/can-i-take-a-shower-today" target="_blank" rel="noopener">Can I take a shower today?</a></h3>
+      <div class="meta">
+        Fonts In Use · Ace of Hearts, André Mezzomo      </div>
+<p class="why">Pixelový Electric Blue na mriežke odpovie áno/nie veľkým písmom, rozpis dát až pod tým</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#eaeaea" data-hex="#eaeaea" title="#eaeaea · kopírovať" aria-label="Farba #eaeaea, kopírovať"></button><button class="sw" style="background:#57aeed" data-hex="#57aeed" title="#57aeed · kopírovať" aria-label="Farba #57aeed, kopírovať"></button><button class="sw" style="background:#0b0b0b" data-hex="#0b0b0b" title="#0b0b0b · kopírovať" aria-label="Farba #0b0b0b, kopírovať"></button><button class="sw" style="background:#515d72" data-hex="#515d72" title="#515d72 · kopírovať" aria-label="Farba #515d72, kopírovať"></button><button class="sw" style="background:#b5c8d9" data-hex="#b5c8d9" title="#b5c8d9 · kopírovať" aria-label="Farba #b5c8d9, kopírovať"></button></span><span class="fonts" title="Electric Blue">Electric Blue</span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="type" data-id="fontsinuse:82076" data-item='{"author": "Slanted Publishers, Lars Harmsen", "date": "2026-12-11", "fonts": ["Janus (Threedotstype)", "Tor grotesk"], "id": "fontsinuse:82076", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/be558ff2cb97b84cde16.jpg", "note": "2026", "palette": ["#015b90", "#e2eef6", "#afbdc0", "#1a293a", "#5d818e"], "section": "type", "source": "Fonts In Use", "take": "Ru\u010dn\u00e1 kresba linkou + Tor grotesk, cel\u00e1 tla\u010dovina foten\u00e1 hoden\u00e1 na drsnej modrej farbe", "title": "PLOP #03\u2014Polish Design Revue", "url": "https://fontsinuse.com/uses/82076/plop-03-polish-design-revue", "why": "Ru\u010dn\u00e1 linka na ob\u00e1lke PLOP, tla\u010dovina hoden\u00e1 na modr\u00fa farbu"}'>
+  <a class="shot" href="https://fontsinuse.com/uses/82076/plop-03-polish-design-revue" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/be558ff2cb97b84cde16.jpg" alt="PLOP #03—Polish Design Revue" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://fontsinuse.com/uses/82076/plop-03-polish-design-revue" target="_blank" rel="noopener">PLOP #03—Polish Design Revue</a></h3>
+      <div class="meta">
+        Fonts In Use · Slanted Publishers, Lars Harmsen      </div>
+<p class="why">Ručná kresba linkou + Tor grotesk, celá tlačovina fotená hodená na drsnej modrej farbe</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#015b90" data-hex="#015b90" title="#015b90 · kopírovať" aria-label="Farba #015b90, kopírovať"></button><button class="sw" style="background:#e2eef6" data-hex="#e2eef6" title="#e2eef6 · kopírovať" aria-label="Farba #e2eef6, kopírovať"></button><button class="sw" style="background:#afbdc0" data-hex="#afbdc0" title="#afbdc0 · kopírovať" aria-label="Farba #afbdc0, kopírovať"></button><button class="sw" style="background:#1a293a" data-hex="#1a293a" title="#1a293a · kopírovať" aria-label="Farba #1a293a, kopírovať"></button><button class="sw" style="background:#5d818e" data-hex="#5d818e" title="#5d818e · kopírovať" aria-label="Farba #5d818e, kopírovať"></button></span><span class="fonts" title="Janus (Threedotstype), Tor grotesk">Janus (Threedotstype) · Tor grotesk</span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="type" data-id="fontsinuse:81705" data-item='{"author": "Pearler", "date": "2026-12-11", "fonts": ["Archive Garamond", "Afterdark", "Woodlands"], "id": "fontsinuse:81705", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/d61acd69ffd10dc186a2.jpg", "note": "2026", "palette": ["#1e1e1e", "#cfa4a2"], "section": "type", "source": "Fonts In Use", "take": "Staroru\u017eov\u00fd Garamond verz\u00e1lkami na \u010diernej, ankhy ako interpunkcia \u2014 klinika s m\u00fdtom", "title": "Women\u2019s Health \u0026 Gut Clinic branding and website", "url": "https://fontsinuse.com/uses/81705/women-s-health-and-gut-clinic-branding-and-we", "why": "Egyptsk\u00e9 oko a ankhy s hrub\u00fdm serifom, ne\u010dakane mystick\u00e1 klinika"}'>
+  <a class="shot" href="https://fontsinuse.com/uses/81705/women-s-health-and-gut-clinic-branding-and-we" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/d61acd69ffd10dc186a2.jpg" alt="Women’s Health &amp; Gut Clinic branding and website" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://fontsinuse.com/uses/81705/women-s-health-and-gut-clinic-branding-and-we" target="_blank" rel="noopener">Women’s Health &amp; Gut Clinic branding and website</a></h3>
+      <div class="meta">
+        Fonts In Use · Pearler      </div>
+<p class="why">Staroružový Garamond verzálkami na čiernej, ankhy ako interpunkcia — klinika s mýtom</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#1e1e1e" data-hex="#1e1e1e" title="#1e1e1e · kopírovať" aria-label="Farba #1e1e1e, kopírovať"></button><button class="sw" style="background:#cfa4a2" data-hex="#cfa4a2" title="#cfa4a2 · kopírovať" aria-label="Farba #cfa4a2, kopírovať"></button></span><span class="fonts" title="Archive Garamond, Afterdark, Woodlands">Archive Garamond · Afterdark · Woodlands</span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="block" id="product">
+    <h2>Produkty <small>dizajn do praxe</small><small class="n">3</small></h2>
+    <div class="grid">
+<article class="card" data-section="product" data-id="dezeen:light-phone-clamshell-flip-model" data-item='{"date": "2026-12-11", "id": "dezeen:light-phone-clamshell-flip-model", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/0a1f23ebdb90b897d188.jpg", "note": "Technology \u00b7 Highlights", "palette": ["#fec24f", "#587282", "#b3bed7", "#244350", "#475962"], "section": "product", "source": "Dezeen", "take": "Jedna s\u00fdta \u017elt\u00e1 na cel\u00e9 telo a raster dierok ako jedin\u00fd detail \u2014 farba nesie cel\u00fa identitu", "title": "Light Phone goes clamshell with \"timeless\" Flip model", "url": "https://www.dezeen.com/2026/07/24/light-phone-clamshell-flip-model/", "why": "\u017dlt\u00fd v\u00e9\u010dkov\u00fd minimalistick\u00fd telef\u00f3n, digit\u00e1lny detox s charakterom"}'>
+  <a class="shot" href="https://www.dezeen.com/2026/07/24/light-phone-clamshell-flip-model/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/0a1f23ebdb90b897d188.jpg" alt="Light Phone goes clamshell with &#34;timeless&#34; Flip model" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.dezeen.com/2026/07/24/light-phone-clamshell-flip-model/" target="_blank" rel="noopener">Light Phone goes clamshell with &#34;timeless&#34; Flip model</a></h3>
+      <div class="meta">
+        Dezeen      </div>
+<p class="why">Jedna sýta žltá na celé telo a raster dierok ako jediný detail — farba nesie celú identitu</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#fec24f" data-hex="#fec24f" title="#fec24f · kopírovať" aria-label="Farba #fec24f, kopírovať"></button><button class="sw" style="background:#587282" data-hex="#587282" title="#587282 · kopírovať" aria-label="Farba #587282, kopírovať"></button><button class="sw" style="background:#b3bed7" data-hex="#b3bed7" title="#b3bed7 · kopírovať" aria-label="Farba #b3bed7, kopírovať"></button><button class="sw" style="background:#244350" data-hex="#244350" title="#244350 · kopírovať" aria-label="Farba #244350, kopírovať"></button><button class="sw" style="background:#475962" data-hex="#475962" title="#475962 · kopírovať" aria-label="Farba #475962, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="product" data-id="dezeen:fsb-1138-door-handle-dieter-rams" data-item='{"date": "2026-12-11", "id": "dezeen:fsb-1138-door-handle-dieter-rams", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/6b671a65e9d5705f2d90.jpg", "note": "door handles \u00b7 Metal", "palette": ["#b8b8b8", "#0f0f0f", "#707070", "#3c3c3c", "#989898"], "section": "product", "source": "Dezeen", "take": "Br\u00fasen\u00fd kovov\u00fd kruh v matnom \u010diernom tvare \u2014 kontrast text\u00far na jednom z\u00e1bere pred\u00e1 \u00fachop", "title": "FSB relaunches 1986 Dieter Rams door handle with \"effortless grip\"", "url": "https://www.dezeen.com/2026/07/27/fsb-1138-door-handle-dieter-rams/", "why": "K\u013eu\u010dka Dieter Rams z 1986 znovu, tvarovan\u00e1 pre pohodln\u00fd \u00fachop"}'>
+  <a class="shot" href="https://www.dezeen.com/2026/07/27/fsb-1138-door-handle-dieter-rams/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/6b671a65e9d5705f2d90.jpg" alt="FSB relaunches 1986 Dieter Rams door handle with &#34;effortless grip&#34;" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.dezeen.com/2026/07/27/fsb-1138-door-handle-dieter-rams/" target="_blank" rel="noopener">FSB relaunches 1986 Dieter Rams door handle with &#34;effortless grip&#34;</a></h3>
+      <div class="meta">
+        Dezeen      </div>
+<p class="why">Brúsený kovový kruh v matnom čiernom tvare — kontrast textúr na jednom zábere predá úchop</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#b8b8b8" data-hex="#b8b8b8" title="#b8b8b8 · kopírovať" aria-label="Farba #b8b8b8, kopírovať"></button><button class="sw" style="background:#0f0f0f" data-hex="#0f0f0f" title="#0f0f0f · kopírovať" aria-label="Farba #0f0f0f, kopírovať"></button><button class="sw" style="background:#707070" data-hex="#707070" title="#707070 · kopírovať" aria-label="Farba #707070, kopírovať"></button><button class="sw" style="background:#3c3c3c" data-hex="#3c3c3c" title="#3c3c3c · kopírovať" aria-label="Farba #3c3c3c, kopírovať"></button><button class="sw" style="background:#989898" data-hex="#989898" title="#989898 · kopírovať" aria-label="Farba #989898, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+<article class="card" data-section="product" data-id="dezeen:fitbit-luffu-link-ai-powered-wristband-health-family" data-item='{"date": "2026-12-11", "id": "dezeen:fitbit-luffu-link-ai-powered-wristband-health-family", "image": "https://design-digest-feedback.newsdesign.workers.dev/img/3b8db7d1fc79d7020a89.jpg", "note": "Highlights \u00b7 Product design", "palette": ["#b88f76", "#110e07", "#975e40", "#5f3b28", "#6d5749"], "section": "product", "source": "Dezeen", "take": "N\u00e1ramok foten\u00fd v tvrdom bo\u010dnom svetle na ko\u017ei \u2014 kov vynikne, tech p\u00f4sob\u00ed ako \u0161perk", "title": "Fitbit founders launch AI-powered wristband to monitor health of whole family", "url": "https://www.dezeen.com/2026/09/04/fitbit-luffu-link-ai-powered-wristband-health-family/", "why": "Rodinn\u00fd zdravotn\u00fd n\u00e1ramok, kovov\u00fd p\u00e1s, AI monitoring"}'>
+  <a class="shot" href="https://www.dezeen.com/2026/09/04/fitbit-luffu-link-ai-powered-wristband-health-family/" target="_blank" rel="noopener">
+    <img src="https://design-digest-feedback.newsdesign.workers.dev/img/3b8db7d1fc79d7020a89.jpg" alt="Fitbit founders launch AI-powered wristband to monitor health of whole family" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="https://www.dezeen.com/2026/09/04/fitbit-luffu-link-ai-powered-wristband-health-family/" target="_blank" rel="noopener">Fitbit founders launch AI-powered wristband to monitor health of whole family</a></h3>
+      <div class="meta">
+        Dezeen      </div>
+<p class="why">Náramok fotený v tvrdom bočnom svetle na koži — kov vynikne, tech pôsobí ako šperk</p>      <div class="dna">
+<span class="swatches"><button class="sw" style="background:#b88f76" data-hex="#b88f76" title="#b88f76 · kopírovať" aria-label="Farba #b88f76, kopírovať"></button><button class="sw" style="background:#110e07" data-hex="#110e07" title="#110e07 · kopírovať" aria-label="Farba #110e07, kopírovať"></button><button class="sw" style="background:#975e40" data-hex="#975e40" title="#975e40 · kopírovať" aria-label="Farba #975e40, kopírovať"></button><button class="sw" style="background:#5f3b28" data-hex="#5f3b28" title="#5f3b28 · kopírovať" aria-label="Farba #5f3b28, kopírovať"></button><button class="sw" style="background:#6d5749" data-hex="#6d5749" title="#6d5749 · kopírovať" aria-label="Farba #6d5749, kopírovať"></button></span></div>
+
+    </div>
+    <div class="votes owner-only">
+  <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </button>
+  <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+</div>
+
+  </div>
+</article>
+    </div>
+  </section>
+
+  <section class="block saved owner-only" id="saved" hidden>
+    <h2>
+      <button class="saved-toggle" type="button" id="saved-toggle" aria-expanded="false" aria-controls="saved-grid">
+        Uložené <small id="saved-count"></small><span class="toggle-label">Zobraziť ↓</span>
+      </button>
+      <a class="n" href="../kniznica.html?saved=1">V knižnici →</a>
+    </h2>
+    <div class="grid" id="saved-grid" data-ql="saved" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <section class="taste owner-only" id="vkus">
+      <h3>Tvoj vkus <button class="link-btn" id="taste-edit" hidden>Upraviť</button></h3>
+      <div class="taste-text" id="taste-text">Páči sa ti:
+- Súčasná editoriálna typografia, výrazné groteskové a serifové písma
+- Obalový dizajn a identity s hravým charakterom a silnou farbou
+- Kinetická typografia, 3D textové efekty, dithering a zrnité shadery
+- Prehľadné dashboardy a mobilné appky s mapami a mäkkými kartami
+- Hravý produktový dizajn: retro autá, hodinky, farebný nábytok
+Nebaví ťa:
+- Vintage tlačoviny: staré etikety, reklamy a obaly platní 1900–70
+- Šablónové UI mikrointerakcie: karusely, tooltipy, galérie, platby
+- Generické SaaS a fintech landingy s anonymnými gradientmi
+- Surové brutalistické weby a tmavé rozhrania bez typografickej idey
+- Inštitucionálne identity a magazínové layouty bez hravosti</div>
+      <form id="taste-form" hidden>
+        <textarea aria-label="Tvoj vkus" placeholder="Páči sa ti:&#10;- …&#10;Nebaví ťa:&#10;- …"></textarea>
+        <button class="btn" type="submit">Uložiť</button>
+        <button class="link-btn" type="button" id="taste-cancel">Zrušiť</button>
+        <span id="taste-msg"></span>
+      </form>
+      <p class="hint" id="taste-hint">Claude ho raz týždenne prepíše podľa ♥ / ✕ a podľa neho vyberá. Čo tu upravíš, berie ako fakt.<span id="taste-howto"> Upraviť sa dá po otvorení stránky cez odkaz v maile.</span></p>
+    </section>
+
+    <h3>Archív</h3>
+    <div class="days">
+      <a href="../d/2026-12-12.html" class="">12. decembra 2026</a>
+      <a href="../d/2026-12-11.html" class="on">11. decembra 2026</a>
+      <a href="../d/2026-12-10.html" class="">10. decembra 2026</a>
+      <a href="../d/2026-12-09.html" class="">9. decembra 2026</a>
+      <a href="../d/2026-12-08.html" class="">8. decembra 2026</a>
+      <a href="../d/2026-12-07.html" class="">7. decembra 2026</a>
+      <a href="../d/2026-12-06.html" class="">6. decembra 2026</a>
+      <a href="../d/2026-12-05.html" class="">5. decembra 2026</a>
+      <a href="../d/2026-12-04.html" class="">4. decembra 2026</a>
+      <a href="../d/2026-12-03.html" class="">3. decembra 2026</a>
+      <a href="../d/2026-12-02.html" class="">2. decembra 2026</a>
+      <a href="../d/2026-12-01.html" class="">1. decembra 2026</a>
+      <a href="../d/2026-11-30.html" class="">30. novembra 2026</a>
+      <a href="../d/2026-11-29.html" class="">29. novembra 2026</a>
+      <a href="../d/2026-11-28.html" class="">28. novembra 2026</a>
+      <a href="../d/2026-11-27.html" class="">27. novembra 2026</a>
+      <a href="../d/2026-11-26.html" class="">26. novembra 2026</a>
+      <a href="../d/2026-11-25.html" class="">25. novembra 2026</a>
+      <a href="../d/2026-11-24.html" class="">24. novembra 2026</a>
+      <a href="../d/2026-11-23.html" class="">23. novembra 2026</a>
+      <a href="../d/2026-11-22.html" class="">22. novembra 2026</a>
+      <a href="../d/2026-11-21.html" class="">21. novembra 2026</a>
+      <a href="../d/2026-11-20.html" class="">20. novembra 2026</a>
+      <a href="../d/2026-11-19.html" class="">19. novembra 2026</a>
+      <a href="../d/2026-11-18.html" class="">18. novembra 2026</a>
+      <a href="../d/2026-11-17.html" class="">17. novembra 2026</a>
+      <a href="../d/2026-11-16.html" class="">16. novembra 2026</a>
+      <a href="../d/2026-11-15.html" class="">15. novembra 2026</a>
+      <a href="../d/2026-11-14.html" class="">14. novembra 2026</a>
+      <a href="../d/2026-11-13.html" class="">13. novembra 2026</a>
+      <a href="../d/2026-11-12.html" class="">12. novembra 2026</a>
+      <a href="../d/2026-11-11.html" class="">11. novembra 2026</a>
+      <a href="../d/2026-11-10.html" class="">10. novembra 2026</a>
+      <a href="../d/2026-11-09.html" class="">9. novembra 2026</a>
+      <a href="../d/2026-11-08.html" class="">8. novembra 2026</a>
+      <a href="../d/2026-11-07.html" class="">7. novembra 2026</a>
+      <a href="../d/2026-11-06.html" class="">6. novembra 2026</a>
+      <a href="../d/2026-11-05.html" class="">5. novembra 2026</a>
+      <a href="../d/2026-11-04.html" class="">4. novembra 2026</a>
+      <a href="../d/2026-11-03.html" class="">3. novembra 2026</a>
+      <a href="../d/2026-11-02.html" class="">2. novembra 2026</a>
+      <a href="../d/2026-11-01.html" class="">1. novembra 2026</a>
+      <a href="../d/2026-10-31.html" class="">31. októbra 2026</a>
+      <a href="../d/2026-10-30.html" class="">30. októbra 2026</a>
+      <a href="../d/2026-10-29.html" class="">29. októbra 2026</a>
+      <a href="../d/2026-10-28.html" class="">28. októbra 2026</a>
+      <a href="../d/2026-10-27.html" class="">27. októbra 2026</a>
+      <a href="../d/2026-10-26.html" class="">26. októbra 2026</a>
+      <a href="../d/2026-10-25.html" class="">25. októbra 2026</a>
+      <a href="../d/2026-10-24.html" class="">24. októbra 2026</a>
+      <a href="../d/2026-10-23.html" class="">23. októbra 2026</a>
+      <a href="../d/2026-10-22.html" class="">22. októbra 2026</a>
+      <a href="../d/2026-10-21.html" class="">21. októbra 2026</a>
+      <a href="../d/2026-10-20.html" class="">20. októbra 2026</a>
+      <a href="../d/2026-10-19.html" class="">19. októbra 2026</a>
+      <a href="../d/2026-10-18.html" class="">18. októbra 2026</a>
+      <a href="../d/2026-10-17.html" class="">17. októbra 2026</a>
+      <a href="../d/2026-10-16.html" class="">16. októbra 2026</a>
+      <a href="../d/2026-10-15.html" class="">15. októbra 2026</a>
+      <a href="../d/2026-10-14.html" class="">14. októbra 2026</a>
+      <a href="../kniznica.html">Všetko v knižnici →</a>
+      <a href="../taxonomia.html">Taxonómia →</a>
+    </div>
+    <div class="health">
+      <span class="" title="">✓ Abduzeedo · 50        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 50"></b><b class="ok" title="29. novembra 2026: 50"></b><b class="ok" title="30. novembra 2026: 50"></b><b class="ok" title="1. decembra 2026: 50"></b><b class="ok" title="2. decembra 2026: 50"></b><b class="ok" title="3. decembra 2026: 50"></b><b class="ok" title="4. decembra 2026: 50"></b><b class="ok" title="5. decembra 2026: 50"></b><b class="ok" title="6. decembra 2026: 50"></b><b class="ok" title="7. decembra 2026: 50"></b><b class="ok" title="8. decembra 2026: 50"></b><b class="ok" title="9. decembra 2026: 50"></b><b class="ok" title="10. decembra 2026: 50"></b><b class="ok" title="11. decembra 2026: 50"></b></i></span>
+      <span class="" title="">✓ One Page Love · 10        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 10"></b><b class="ok" title="29. novembra 2026: 10"></b><b class="ok" title="30. novembra 2026: 10"></b><b class="ok" title="1. decembra 2026: 10"></b><b class="ok" title="2. decembra 2026: 10"></b><b class="ok" title="3. decembra 2026: 10"></b><b class="ok" title="4. decembra 2026: 10"></b><b class="ok" title="5. decembra 2026: 10"></b><b class="ok" title="6. decembra 2026: 10"></b><b class="ok" title="7. decembra 2026: 10"></b><b class="ok" title="8. decembra 2026: 10"></b><b class="ok" title="9. decembra 2026: 10"></b><b class="ok" title="10. decembra 2026: 10"></b><b class="ok" title="11. decembra 2026: 10"></b></i></span>
+      <span class="" title="">✓ Codrops · 96        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 96"></b><b class="ok" title="29. novembra 2026: 96"></b><b class="ok" title="30. novembra 2026: 96"></b><b class="ok" title="1. decembra 2026: 96"></b><b class="ok" title="2. decembra 2026: 96"></b><b class="ok" title="3. decembra 2026: 96"></b><b class="ok" title="4. decembra 2026: 96"></b><b class="ok" title="5. decembra 2026: 96"></b><b class="ok" title="6. decembra 2026: 96"></b><b class="ok" title="7. decembra 2026: 96"></b><b class="ok" title="8. decembra 2026: 96"></b><b class="ok" title="9. decembra 2026: 96"></b><b class="ok" title="10. decembra 2026: 96"></b><b class="ok" title="11. decembra 2026: 96"></b></i></span>
+      <span class="" title="">✓ Made in Webflow · 18        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 18"></b><b class="ok" title="29. novembra 2026: 18"></b><b class="ok" title="30. novembra 2026: 18"></b><b class="ok" title="1. decembra 2026: 18"></b><b class="ok" title="2. decembra 2026: 18"></b><b class="ok" title="3. decembra 2026: 18"></b><b class="ok" title="4. decembra 2026: 18"></b><b class="ok" title="5. decembra 2026: 18"></b><b class="ok" title="6. decembra 2026: 18"></b><b class="ok" title="7. decembra 2026: 18"></b><b class="ok" title="8. decembra 2026: 18"></b><b class="ok" title="9. decembra 2026: 18"></b><b class="ok" title="10. decembra 2026: 18"></b><b class="ok" title="11. decembra 2026: 18"></b></i></span>
+      <span class="" title="">✓ Fonts In Use · 59        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 59"></b><b class="ok" title="29. novembra 2026: 59"></b><b class="ok" title="30. novembra 2026: 59"></b><b class="ok" title="1. decembra 2026: 59"></b><b class="ok" title="2. decembra 2026: 59"></b><b class="ok" title="3. decembra 2026: 59"></b><b class="ok" title="4. decembra 2026: 59"></b><b class="ok" title="5. decembra 2026: 59"></b><b class="ok" title="6. decembra 2026: 59"></b><b class="ok" title="7. decembra 2026: 59"></b><b class="ok" title="8. decembra 2026: 59"></b><b class="ok" title="9. decembra 2026: 59"></b><b class="ok" title="10. decembra 2026: 59"></b><b class="ok" title="11. decembra 2026: 59"></b></i></span>
+      <span class="" title="">✓ Land-book · 20        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 20"></b><b class="ok" title="29. novembra 2026: 20"></b><b class="ok" title="30. novembra 2026: 20"></b><b class="ok" title="1. decembra 2026: 20"></b><b class="ok" title="2. decembra 2026: 20"></b><b class="ok" title="3. decembra 2026: 20"></b><b class="ok" title="4. decembra 2026: 20"></b><b class="ok" title="5. decembra 2026: 20"></b><b class="ok" title="6. decembra 2026: 20"></b><b class="ok" title="7. decembra 2026: 20"></b><b class="ok" title="8. decembra 2026: 20"></b><b class="ok" title="9. decembra 2026: 20"></b><b class="ok" title="10. decembra 2026: 20"></b><b class="ok" title="11. decembra 2026: 20"></b></i></span>
+      <span class="" title="">✓ Cool Hunting · 2        <i class="hist" aria-hidden="true"><b class="" title="28. novembra 2026"></b><b class="ok" title="29. novembra 2026: 1"></b><b class="ok" title="30. novembra 2026: 1"></b><b class="ok" title="1. decembra 2026: 1"></b><b class="ok" title="2. decembra 2026: 1"></b><b class="bad" title="3. decembra 2026: RuntimeError: no product items parsed"></b><b class="ok" title="4. decembra 2026: 1"></b><b class="ok" title="5. decembra 2026: 1"></b><b class="ok" title="6. decembra 2026: 1"></b><b class="ok" title="7. decembra 2026: 1"></b><b class="ok" title="8. decembra 2026: 2"></b><b class="ok" title="9. decembra 2026: 2"></b><b class="ok" title="10. decembra 2026: 2"></b><b class="ok" title="11. decembra 2026: 2"></b></i></span>
+      <span class="" title="">✓ Brutalist Websites · 1583        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 1583"></b><b class="ok" title="29. novembra 2026: 1583"></b><b class="ok" title="30. novembra 2026: 1583"></b><b class="ok" title="1. decembra 2026: 1583"></b><b class="ok" title="2. decembra 2026: 1583"></b><b class="ok" title="3. decembra 2026: 1583"></b><b class="ok" title="4. decembra 2026: 1583"></b><b class="ok" title="5. decembra 2026: 1583"></b><b class="ok" title="6. decembra 2026: 1583"></b><b class="ok" title="7. decembra 2026: 1583"></b><b class="ok" title="8. decembra 2026: 1583"></b><b class="ok" title="9. decembra 2026: 1583"></b><b class="ok" title="10. decembra 2026: 1583"></b><b class="ok" title="11. decembra 2026: 1583"></b></i></span>
+      <span class="" title="">✓ Awwwards · 30        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 30"></b><b class="ok" title="29. novembra 2026: 30"></b><b class="ok" title="30. novembra 2026: 30"></b><b class="ok" title="1. decembra 2026: 30"></b><b class="ok" title="2. decembra 2026: 30"></b><b class="ok" title="3. decembra 2026: 30"></b><b class="ok" title="4. decembra 2026: 30"></b><b class="ok" title="5. decembra 2026: 30"></b><b class="ok" title="6. decembra 2026: 30"></b><b class="ok" title="7. decembra 2026: 30"></b><b class="ok" title="8. decembra 2026: 30"></b><b class="ok" title="9. decembra 2026: 30"></b><b class="ok" title="10. decembra 2026: 30"></b><b class="ok" title="11. decembra 2026: 30"></b></i></span>
+      <span class="" title="">✓ Best Website Gallery · 10        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 10"></b><b class="ok" title="29. novembra 2026: 10"></b><b class="ok" title="30. novembra 2026: 10"></b><b class="ok" title="1. decembra 2026: 10"></b><b class="ok" title="2. decembra 2026: 10"></b><b class="ok" title="3. decembra 2026: 10"></b><b class="ok" title="4. decembra 2026: 10"></b><b class="ok" title="5. decembra 2026: 10"></b><b class="ok" title="6. decembra 2026: 10"></b><b class="ok" title="7. decembra 2026: 10"></b><b class="ok" title="8. decembra 2026: 10"></b><b class="ok" title="9. decembra 2026: 10"></b><b class="ok" title="10. decembra 2026: 10"></b><b class="ok" title="11. decembra 2026: 10"></b></i></span>
+      <span class="" title="">✓ Inspora · 16        <i class="hist" aria-hidden="true"><b class="" title="28. novembra 2026"></b><b class="" title="29. novembra 2026"></b><b class="" title="30. novembra 2026"></b><b class="" title="1. decembra 2026"></b><b class="" title="2. decembra 2026"></b><b class="" title="3. decembra 2026"></b><b class="" title="4. decembra 2026"></b><b class="" title="5. decembra 2026"></b><b class="ok" title="6. decembra 2026: 16"></b><b class="ok" title="7. decembra 2026: 16"></b><b class="ok" title="8. decembra 2026: 16"></b><b class="ok" title="9. decembra 2026: 16"></b><b class="ok" title="10. decembra 2026: 16"></b><b class="ok" title="11. decembra 2026: 16"></b></i></span>
+      <span class="" title="">✓ 21st.dev · 142        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 138"></b><b class="ok" title="29. novembra 2026: 142"></b><b class="ok" title="30. novembra 2026: 144"></b><b class="ok" title="1. decembra 2026: 142"></b><b class="ok" title="2. decembra 2026: 143"></b><b class="ok" title="3. decembra 2026: 143"></b><b class="ok" title="4. decembra 2026: 135"></b><b class="ok" title="5. decembra 2026: 144"></b><b class="ok" title="6. decembra 2026: 135"></b><b class="ok" title="7. decembra 2026: 118"></b><b class="ok" title="8. decembra 2026: 143"></b><b class="ok" title="9. decembra 2026: 139"></b><b class="ok" title="10. decembra 2026: 143"></b><b class="ok" title="11. decembra 2026: 142"></b></i></span>
+      <span class="" title="">✓ Dark.design · 246        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 246"></b><b class="ok" title="29. novembra 2026: 246"></b><b class="ok" title="30. novembra 2026: 246"></b><b class="ok" title="1. decembra 2026: 246"></b><b class="ok" title="2. decembra 2026: 246"></b><b class="ok" title="3. decembra 2026: 246"></b><b class="ok" title="4. decembra 2026: 246"></b><b class="ok" title="5. decembra 2026: 246"></b><b class="ok" title="6. decembra 2026: 246"></b><b class="ok" title="7. decembra 2026: 246"></b><b class="ok" title="8. decembra 2026: 246"></b><b class="ok" title="9. decembra 2026: 246"></b><b class="ok" title="10. decembra 2026: 246"></b><b class="ok" title="11. decembra 2026: 246"></b></i></span>
+      <span class="" title="">✓ Design Milk · 8        <i class="hist" aria-hidden="true"><b class="" title="28. novembra 2026"></b><b class="ok" title="29. novembra 2026: 9"></b><b class="ok" title="30. novembra 2026: 8"></b><b class="ok" title="1. decembra 2026: 7"></b><b class="ok" title="2. decembra 2026: 6"></b><b class="ok" title="3. decembra 2026: 7"></b><b class="ok" title="4. decembra 2026: 7"></b><b class="ok" title="5. decembra 2026: 7"></b><b class="ok" title="6. decembra 2026: 7"></b><b class="ok" title="7. decembra 2026: 7"></b><b class="ok" title="8. decembra 2026: 6"></b><b class="ok" title="9. decembra 2026: 7"></b><b class="ok" title="10. decembra 2026: 8"></b><b class="ok" title="11. decembra 2026: 8"></b></i></span>
+      <span class="" title="">✓ Minimal Gallery · 10        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 10"></b><b class="ok" title="29. novembra 2026: 10"></b><b class="ok" title="30. novembra 2026: 10"></b><b class="ok" title="1. decembra 2026: 10"></b><b class="ok" title="2. decembra 2026: 10"></b><b class="ok" title="3. decembra 2026: 10"></b><b class="ok" title="4. decembra 2026: 10"></b><b class="ok" title="5. decembra 2026: 10"></b><b class="ok" title="6. decembra 2026: 10"></b><b class="ok" title="7. decembra 2026: 10"></b><b class="ok" title="8. decembra 2026: 10"></b><b class="ok" title="9. decembra 2026: 10"></b><b class="ok" title="10. decembra 2026: 10"></b><b class="ok" title="11. decembra 2026: 10"></b></i></span>
+      <span class="" title="">✓ Godly · 20        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 20"></b><b class="ok" title="29. novembra 2026: 20"></b><b class="ok" title="30. novembra 2026: 20"></b><b class="ok" title="1. decembra 2026: 20"></b><b class="ok" title="2. decembra 2026: 20"></b><b class="ok" title="3. decembra 2026: 20"></b><b class="ok" title="4. decembra 2026: 20"></b><b class="ok" title="5. decembra 2026: 20"></b><b class="ok" title="6. decembra 2026: 20"></b><b class="ok" title="7. decembra 2026: 20"></b><b class="ok" title="8. decembra 2026: 20"></b><b class="ok" title="9. decembra 2026: 20"></b><b class="ok" title="10. decembra 2026: 20"></b><b class="ok" title="11. decembra 2026: 20"></b></i></span>
+      <span class="bad" title="Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.cssdesignawards.com/
+Call log:
+  - navigating to &#34;https://www.cssdesignawards.com/&#34;, waiting until &#34;domcontentloaded&#34;
+">✗ CSS Design Awards        <i class="hist" aria-hidden="true"><b class="bad" title="28. novembra 2026: RuntimeError: 0 vecí"></b><b class="ok" title="29. novembra 2026: 12"></b><b class="bad" title="30. novembra 2026: RuntimeError: 0 vecí"></b><b class="ok" title="1. decembra 2026: 12"></b><b class="ok" title="2. decembra 2026: 12"></b><b class="ok" title="3. decembra 2026: 12"></b><b class="bad" title="4. decembra 2026: RuntimeError: 0 vecí"></b><b class="bad" title="5. decembra 2026: RuntimeError: 0 vecí"></b><b class="ok" title="6. decembra 2026: 12"></b><b class="ok" title="7. decembra 2026: 12"></b><b class="ok" title="8. decembra 2026: 12"></b><b class="ok" title="9. decembra 2026: 12"></b><b class="bad" title="10. decembra 2026: HTTPStatusError: Server error &#39;502 Bad Gateway&#39; for url &#39;https://www.cssdesignaw"></b><b class="bad" title="11. decembra 2026: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.cssdesignawards.c"></b></i></span>
+      <span class="bad" title="Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://searchsystem.co/rss
+Call log:
+  - navigating to &#34;https://searchsystem.co/rss&#34;, waiting until &#34;domcontentloaded&#34;
+">✗ Searchsystem        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 17"></b><b class="ok" title="29. novembra 2026: 18"></b><b class="ok" title="30. novembra 2026: 18"></b><b class="ok" title="1. decembra 2026: 18"></b><b class="ok" title="2. decembra 2026: 18"></b><b class="ok" title="3. decembra 2026: 18"></b><b class="ok" title="4. decembra 2026: 18"></b><b class="ok" title="5. decembra 2026: 18"></b><b class="ok" title="6. decembra 2026: 18"></b><b class="ok" title="7. decembra 2026: 18"></b><b class="ok" title="8. decembra 2026: 18"></b><b class="ok" title="9. decembra 2026: 18"></b><b class="ok" title="10. decembra 2026: 19"></b><b class="bad" title="11. decembra 2026: Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://searchsystem.co/r"></b></i></span>
+      <span class="" title="">✓ Dezeen · 31        <i class="hist" aria-hidden="true"><b class="" title="28. novembra 2026"></b><b class="ok" title="29. novembra 2026: 30"></b><b class="ok" title="30. novembra 2026: 30"></b><b class="ok" title="1. decembra 2026: 30"></b><b class="ok" title="2. decembra 2026: 31"></b><b class="ok" title="3. decembra 2026: 31"></b><b class="ok" title="4. decembra 2026: 31"></b><b class="ok" title="5. decembra 2026: 31"></b><b class="ok" title="6. decembra 2026: 31"></b><b class="ok" title="7. decembra 2026: 31"></b><b class="ok" title="8. decembra 2026: 31"></b><b class="ok" title="9. decembra 2026: 30"></b><b class="ok" title="10. decembra 2026: 31"></b><b class="ok" title="11. decembra 2026: 31"></b></i></span>
+      <span class="" title="">✓ GSAP Showcase · 36        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 35"></b><b class="ok" title="29. novembra 2026: 35"></b><b class="ok" title="30. novembra 2026: 35"></b><b class="ok" title="1. decembra 2026: 36"></b><b class="ok" title="2. decembra 2026: 36"></b><b class="ok" title="3. decembra 2026: 36"></b><b class="ok" title="4. decembra 2026: 36"></b><b class="ok" title="5. decembra 2026: 36"></b><b class="ok" title="6. decembra 2026: 36"></b><b class="ok" title="7. decembra 2026: 36"></b><b class="ok" title="8. decembra 2026: 36"></b><b class="ok" title="9. decembra 2026: 36"></b><b class="ok" title="10. decembra 2026: 36"></b><b class="ok" title="11. decembra 2026: 36"></b></i></span>
+      <span class="" title="">✓ Cosmos · 4        <i class="hist" aria-hidden="true"><b class="ok" title="28. novembra 2026: 3"></b><b class="ok" title="29. novembra 2026: 3"></b><b class="ok" title="30. novembra 2026: 4"></b><b class="ok" title="1. decembra 2026: 5"></b><b class="ok" title="2. decembra 2026: 5"></b><b class="ok" title="3. decembra 2026: 5"></b><b class="ok" title="4. decembra 2026: 5"></b><b class="ok" title="5. decembra 2026: 4"></b><b class="ok" title="6. decembra 2026: 4"></b><b class="ok" title="7. decembra 2026: 4"></b><b class="ok" title="8. decembra 2026: 4"></b><b class="ok" title="9. decembra 2026: 4"></b><b class="ok" title="10. decembra 2026: 4"></b><b class="ok" title="11. decembra 2026: 4"></b></i></span>
+      <span class="" title="">✓ Dribbble · 49        <i class="hist" aria-hidden="true"><b class="bad" title="28. novembra 2026: TimeoutError: Page.wait_for_selector: Timeout 30000ms exceeded."></b><b class="ok" title="29. novembra 2026: 48"></b><b class="ok" title="30. novembra 2026: 45"></b><b class="ok" title="1. decembra 2026: 48"></b><b class="ok" title="2. decembra 2026: 48"></b><b class="ok" title="3. decembra 2026: 44"></b><b class="ok" title="4. decembra 2026: 48"></b><b class="ok" title="5. decembra 2026: 48"></b><b class="ok" title="6. decembra 2026: 49"></b><b class="ok" title="7. decembra 2026: 48"></b><b class="ok" title="8. decembra 2026: 47"></b><b class="ok" title="9. decembra 2026: 48"></b><b class="ok" title="10. decembra 2026: 50"></b><b class="ok" title="11. decembra 2026: 49"></b></i></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="ql" id="ql" aria-label="Náhľad">
+  <div class="ql-body" tabindex="-1">
+    <div class="ql-bar">
+      <span class="ql-pos" id="ql-pos"></span>
+      <button class="ql-ico" id="ql-prev" type="button" aria-label="Predošlé" title="Predošlé (←)">←</button>
+      <button class="ql-ico" id="ql-next" type="button" aria-label="Ďalšie" title="Ďalšie (→)">→</button>
+      <button class="ql-ico" id="ql-close" type="button" aria-label="Zavrieť" title="Zavrieť (Esc)">✕</button>
+    </div>
+    <a class="ql-shot" id="ql-shot" target="_blank" rel="noopener"><img alt="" referrerpolicy="no-referrer"><span class="go">Otvoriť web ↗</span></a>
+    <div class="ql-side" id="ql-side"></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const DD = window.DD = {};
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const store = DD.store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+
+  // the owner key arrives through the email's links (#k=…) and stays on this device
+  const hash = new URLSearchParams(location.hash.slice(1));
+  DD.goTo = null;
+  if (hash.get("k")) {
+    store.set("dd-key", hash.get("k"));
+    DD.goTo = hash.get("go");
+    history.replaceState(null, "", location.pathname + location.search + (DD.goTo ? "#" + DD.goTo : ""));
+  }
+  const KEY = DD.KEY = store.get("dd-key", "");
+  const FEEDBACK = DD.FEEDBACK = "https://design-digest-feedback.newsdesign.workers.dev";
+  const PREFIX = "../";
+  // a list of pairs: tojson would sort an object's keys and lose the section order
+  const NAMES = DD.NAMES = Object.fromEntries([["wow", "WOW"], ["web", "Web"], ["visual", "Vizu\u00e1l \u0026 shots"], ["graphic", "Grafika"], ["ui", "UI komponenty"], ["type", "Typo"], ["product", "Produkty"]]);
+  const MONTHS = ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"];
+  const owner = () => document.body.classList.contains("owner");
+  const esc = DD.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const itemOf = card => { try { return JSON.parse(card.dataset.item); } catch { return null; } };
+  const ymd = iso => String(iso || "").split("-").map(Number);
+  DD.longDate = iso => { const [y, m, d] = ymd(iso); return d ? `${d}. ${MONTHS[m - 1]} ${y}` : ""; };
+  DD.shortDate = iso => { const [, m, d] = ymd(iso); return d ? `${d}. ${m}.` : ""; };
+
+  // the whole archive (site/items.json), newest first — for the saved view and the library
+  let archive;
+  DD.archive = () => archive ||= fetch(PREFIX + "items.json").then(r => r.json()).catch(() => []);
+
+  // ── ♥ / ✕ votes. With a feedback worker they sync everywhere and tune tomorrow's picks;
+  //    without one they just live in this browser.
+  let votes = store.get("dd-votes", {});            // {id: {v, at, item?}}
+  const listeners = [];
+  DD.votes = () => votes;
+  DD.onVotes = fn => listeners.push(fn);
+  DD.paint = () => document.querySelectorAll(".card[data-id]").forEach(card => {
+    const v = votes[card.dataset.id]?.v || 0;
+    card.querySelector(".vote.up")?.setAttribute("aria-pressed", String(v === 1));
+    card.querySelector(".vote.down")?.setAttribute("aria-pressed", String(v === -1));
+    card.classList.toggle("hidden-vote", v === -1);
+  });
+  const changed = () => { DD.paint(); paintLookVotes(); listeners.forEach(fn => fn(votes)); };
+  DD.vote = (it, v) => {
+    v = votes[it.id]?.v === v ? 0 : v;              // the same button again = undo
+    if (v) votes[it.id] = { v, at: new Date().toISOString(),
+                            item: { id: it.id, title: it.title, url: it.url, image: it.image, source: it.source, section: it.section } };
+    else delete votes[it.id];
+    store.set("dd-votes", votes);
+    changed();
+    if (FEEDBACK) {
+      fetch(FEEDBACK + "/vote", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: it.id, v, k: KEY }),
+      }).catch(() => {});
+    }
+    return v;
+  };
+  if (FEEDBACK && KEY) {
+    // the worker is the source of truth (votes from email or other devices)
+    fetch(FEEDBACK + "/votes", { headers: { Authorization: "Bearer " + KEY } }).then(r => r.json()).then(remote => {
+      votes = Object.fromEntries(Object.entries(remote).map(([id, x]) => [id, { ...x, item: votes[id]?.item }]));
+      store.set("dd-votes", votes);
+      changed();
+    }).catch(() => {});
+  }
+
+  // ── copy + a small confirmation
+  const toastEl = Object.assign(document.createElement("div"), { className: "toast" });
+  toastEl.setAttribute("role", "status");
+  let toastTimer;
+  // a modal dialog covers everything else, so the toast goes into the topmost open one
+  const layer = () => [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+  DD.toast = msg => {
+    layer().appendChild(toastEl);
+    toastEl.textContent = msg;
+    requestAnimationFrame(() => toastEl.classList.add("on"));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("on"), 1600);
+  };
+  DD.copy = (text, msg) => {
+    const fallback = () => {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      ta.style.cssText = "position:fixed;opacity:0";
+      layer().appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); DD.toast(msg); } catch {}
+      ta.remove();
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => DD.toast(msg), fallback);
+    else fallback();
+  };
+
+  // ── "copy as prompt": a brief for Claude / v0 to build something in this spirit
+  const LEAD = {
+    web: t => `Navrhni a nakóduj úvodnú obrazovku webu v duchu „${t}“.`,
+    wow: t => `Navrhni a nakóduj experimentálnu úvodnú obrazovku webu v duchu „${t}“.`,
+    visual: t => `Navrhni a nakóduj rozhranie inšpirované shotom „${t}“.`,
+    graphic: t => `Navrhni a nakóduj úvodnú obrazovku webu, ktorá prenesie na web grafický jazyk projektu „${t}“ (typografia, mriežka, farby).`,
+    ui: t => `Nakóduj UI komponent inšpirovaný „${t}“.`,
+    type: t => `Navrhni a nakóduj typografickú kompozíciu (hero alebo plagát) inšpirovanú projektom „${t}“.`,
+    product: t => `Navrhni a nakóduj produktovú stránku pre „${t}“ — nech dizajn webu zodpovedá dizajnu produktu.`,
+  };
+  DD.prompt = it => {
+    const out = [(LEAD[it.section] || LEAD.web)(it.title || "bez názvu"), "", `Referencia: ${it.link || it.url}`];
+    if (it.take) out.push(`Čo z neho zobrať: ${it.take}`);
+    if (it.why && it.why !== it.take) out.push(`Čím vyniká: ${it.why}`);
+    if (it.fonts?.length) out.push(`Písmo: ${it.fonts.join(", ")} (ak nie je dostupné, použi najbližšiu alternatívu z Google Fonts)`);
+    if (it.palette?.length) out.push(`Farby (od najpoužívanejšej): ${it.palette.join(", ")}`);
+    if (it.tech?.length) out.push(`Technika a pohyb: ${it.tech.join(", ")}`);
+    out.push("",
+      "Nekopíruj ho — zober princíp (kompozíciu, typografickú hierarchiu, prácu s farbou a pohybom) a použi ho na vlastný obsah.",
+      "Výstup: jeden HTML súbor s inline CSS a JS, responzívny, s premysleným pohybom pri načítaní a scrollovaní, ktorý rešpektuje prefers-reduced-motion.");
+    return out.join("\n");
+  };
+  const copyPrompt = it => DD.copy(DD.prompt(it), "Prompt skopírovaný");
+
+  // ── the card, in JS (mirrors templates/_card.html)
+  const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 4.5 6.2 4.5c2.2 0 3.6 1.2 4.3 2.3h1c.7-1.1 2.1-2.3 4.3-2.3 3.9 0 5.8 4.1 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+  DD.cardHTML = (it, { date = false } = {}) => {
+    const meta = [date && it.date ? DD.shortDate(it.date) : "", it.source, it.author].filter(Boolean).map(esc).join(" · ");
+    const pal = it.palette?.length ? `<span class="swatches">${it.palette.map(c =>
+      `<button class="sw" style="background:${esc(c)}" data-hex="${esc(c)}" title="${esc(c)} · kopírovať" aria-label="Farba ${esc(c)}, kopírovať"></button>`).join("")}</span>` : "";
+    const fonts = it.fonts?.length ? `<span class="fonts" title="${esc(it.fonts.join(", "))}">${esc(it.fonts.join(" · "))}</span>` : "";
+    return `<article class="card" data-section="${esc(it.section)}" data-id="${esc(it.id)}" data-item="${esc(JSON.stringify(it))}">
+  <a class="shot" href="${esc(it.url)}" target="_blank" rel="noopener"><img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" referrerpolicy="no-referrer"></a>
+  <div class="row">
+    <div class="text">
+      <h3 class="title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title || "Bez názvu")}</a></h3>
+      <div class="meta">${meta}${it.link ? ` · <a href="${esc(it.link)}" target="_blank" rel="noopener">web ↗</a>` : ""}</div>
+      ${it.take || it.why ? `<p class="why">${esc(it.take || it.why)}</p>` : ""}
+      ${pal || fonts ? `<div class="dna">${pal}${fonts}</div>` : ""}
+      ${it.tech?.length ? `<div class="tech">${esc(it.tech.join(" · "))}</div>` : ""}
+    </div>
+    <div class="votes owner-only">
+      <button class="vote up" data-v="1" aria-pressed="false" aria-label="Páči sa mi" title="Viac takého">${HEART}</button>
+      <button class="vote down" data-v="-1" aria-pressed="false" aria-label="Nepáči sa mi" title="Už nikdy">✕</button>
+    </div>
+  </div>
+</article>`;
+  };
+
+  // ── quick look: the clicked card's group ([data-ql]) is the list to page through
+  const ql = document.getElementById("ql"), body = ql.querySelector(".ql-body");
+  const shot = document.getElementById("ql-shot"), img = shot.querySelector("img"), side = document.getElementById("ql-side");
+  const pos = document.getElementById("ql-pos"), prev = document.getElementById("ql-prev"), next = document.getElementById("ql-next");
+  let list = [], idx = 0, afterClose = null;
+
+  function listFor(card) {
+    const group = card.closest("[data-ql]");
+    if (group?.qlItems) return group.qlItems();
+    return [...(group || document).querySelectorAll(".card[data-item]")]
+      .filter(c => c.closest("[data-ql]") === group)   // not the cards of a nested group (saved)
+      .map(itemOf).filter(Boolean);
+  }
+  const lookAt = card => {
+    const it = itemOf(card);
+    if (!it) return;
+    const items = listFor(card), i = items.findIndex(x => x.id === it.id);
+    DD.look(i < 0 ? [it] : items, Math.max(i, 0));
+  };
+  DD.look = (items, i) => {
+    list = items; idx = i;
+    render();
+    if (!ql.open) {
+      ql.showModal();
+      document.documentElement.style.overflow = "hidden";
+      // a history entry, so the phone's back gesture closes the look instead of leaving the page
+      history.pushState({ ql: 1 }, "", location.pathname + location.search + "#i=" + encodeURIComponent(list[idx].id));
+    }
+    body.focus({ preventScroll: true });
+  };
+  const closeLook = then => {
+    afterClose = then || null;
+    if (history.state?.ql) history.back();
+    else closeNow();
+  };
+  function closeNow() {
+    if (ql.open) ql.close();
+    document.documentElement.style.overflow = "";
+    const fn = afterClose; afterClose = null;
+    fn?.();
+  }
+  window.addEventListener("popstate", () => { if (ql.open && !history.state?.ql) closeNow(); });
+  ql.addEventListener("cancel", e => { e.preventDefault(); closeLook(); });     // Esc
+  ql.addEventListener("click", e => { if (e.target === ql) closeLook(); });    // the backdrop
+  document.getElementById("ql-close").addEventListener("click", () => closeLook());
+  const go = d => { const n = idx + d; if (n >= 0 && n < list.length) { idx = n; render(); } };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+
+  // #i=<id> opens that item (shared links, reloads)
+  DD.openFromHash = items => {
+    const m = location.hash.match(/^#i=(.+)$/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    history.replaceState(null, "", location.pathname + location.search);
+    if (items) {
+      const i = items.findIndex(x => x.id === id);
+      if (i >= 0) DD.look(items, i);
+      return;
+    }
+    const card = [...document.querySelectorAll(".card[data-id]")].find(c => c.dataset.id === id);
+    if (card) lookAt(card);
+  };
+
+  const termChip = t => `<a class="chip" href="${PREFIX}taxonomia.html#t-${encodeURIComponent(t.k)}" data-filter="term" data-value="${esc(t.k)}">${esc(t.n)}</a>`;
+  const chip = (type, v) => `<a class="chip" href="${PREFIX}kniznica.html?${type}=${encodeURIComponent(v)}" data-filter="${type}" data-value="${esc(v)}">${esc(v)}</a>`;
+  function render() {
+    const it = list[idx], href = it.link || it.url;
+    pos.textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : "";
+    prev.disabled = idx === 0;
+    next.disabled = idx === list.length - 1;
+    shot.href = href;
+    shot.dataset.section = it.section || "";
+    if (img.getAttribute("src") !== it.image) {
+      img.classList.add("loading");
+      img.onload = img.onerror = () => img.classList.remove("loading");
+      img.src = it.image;
+    }
+    img.alt = it.title || "";
+    if (history.state?.ql) history.replaceState({ ql: 1 }, "", location.pathname + location.search + "#i=" + encodeURIComponent(it.id));
+
+    const facts = [["Písmo", it.fonts, "font"], ["Tech", it.tech, "tech"]]
+      .filter(([, v]) => v?.length)
+      .map(([label, v, type]) => `<dt>${label}</dt><dd>${v.map(x => chip(type, x)).join("")}</dd>`).join("")
+      + (it.terms?.length ? `<dt>Pojmy</dt><dd>${it.terms.map(termChip).join("")}</dd>` : "");
+    const kicker = [NAMES[it.section], it.source, it.author, DD.longDate(it.date)].filter(Boolean).map(esc).join(" · ");
+    side.innerHTML = `
+      <p class="ql-kicker">${kicker}</p>
+      <h2 class="ql-title">${esc(it.title || "Bez názvu")}</h2>
+      ${it.take ? `<p class="ql-take">${esc(it.take)}</p>` : ""}
+      ${it.why && it.why !== it.take ? `<p class="${it.take ? "ql-why" : "ql-take"}">${esc(it.why)}</p>` : ""}
+      ${it.palette?.length ? `<div class="ql-pal">${it.palette.map(c =>
+        `<button class="ql-sw" type="button" data-hex="${esc(c)}" title="Kopírovať ${esc(c)}"><i style="background:${esc(c)}"></i>${esc(c)}</button>`).join("")}</div>` : ""}
+      ${facts ? `<dl class="ql-facts">${facts}</dl>` : ""}
+      <div class="ql-actions">
+        <a class="btn solid lg" href="${esc(href)}" target="_blank" rel="noopener">Otvoriť web ↗</a>
+        ${it.link && it.url !== it.link ? `<a class="btn lg" href="${esc(it.url)}" target="_blank" rel="noopener">V galérii ↗</a>` : ""}
+        <button class="btn lg" type="button" data-prompt>Kopírovať prompt</button>
+      </div>
+      ${owner() ? `<div class="ql-votes">
+        <button class="btn" type="button" data-qv="1" aria-pressed="false">${HEART} Páči sa mi</button>
+        <button class="btn" type="button" data-qv="-1" aria-pressed="false">✕ Už nikdy</button>
+      </div>` : ""}
+      <p class="ql-keys"><kbd>←</kbd><kbd>→</kbd> listovať · ${owner() ? "<kbd>L</kbd> ♥ · <kbd>X</kbd> ✕ · " : ""}<kbd>O</kbd> / <kbd>${MAC ? "⌘" : "Ctrl"}</kbd><kbd>Enter</kbd> otvoriť · <kbd>P</kbd> prompt · <kbd>Esc</kbd> zavrieť</p>`;
+    side.scrollTop = 0;
+    body.scrollTop = 0;
+    paintLookVotes();
+    for (const n of [list[idx - 1], list[idx + 1]]) if (n?.image) new Image().src = n.image;   // instant paging
+  }
+  function paintLookVotes() {
+    if (!ql.open && !list.length) return;
+    const v = votes[list[idx]?.id]?.v || 0;
+    side.querySelectorAll("[data-qv]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.qv) === v)));
+  }
+  side.addEventListener("click", e => {
+    const b = e.target.closest("[data-qv]");
+    if (b) DD.vote(list[idx], Number(b.dataset.qv));
+    if (e.target.closest("[data-prompt]")) copyPrompt(list[idx]);
+  });
+
+  // keyboard: ← → page, L / X vote and move on (fast triage), O or ⌘/ctrl+Enter open, P prompt
+  document.addEventListener("keydown", e => {
+    if (ql.open && e.key === "Enter" && (e.metaKey || e.ctrlKey) && !e.altKey) {
+      e.preventDefault();
+      const it = list[idx];
+      if (it) window.open(it.link || it.url, "_blank", "noopener");
+      return;
+    }
+    if (!ql.open || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input, textarea")) return;
+    const k = e.key.toLowerCase(), it = list[idx];
+    if (k === "arrowright" || k === "j") go(1);
+    else if (k === "arrowleft" || k === "k") go(-1);
+    else if (k === "o") window.open(it.link || it.url, "_blank", "noopener");
+    else if (k === "p") copyPrompt(it);
+    else if (owner() && (k === "l" || k === "x")) {
+      if (DD.vote(it, k === "l" ? 1 : -1) && idx < list.length - 1) setTimeout(() => go(1), 220);
+    } else return;
+    e.preventDefault();
+  });
+
+  // swipe left / right on phones
+  let touch = null;
+  ql.addEventListener("touchstart", e => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
+  ql.addEventListener("touchend", e => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // ── clicks on cards anywhere on the page
+  document.addEventListener("click", e => {
+    const vote = e.target.closest(".card[data-id] .vote");
+    if (vote) { const it = itemOf(vote.closest(".card")); if (it) DD.vote(it, Number(vote.dataset.v)); return; }
+
+    const sw = e.target.closest(".sw, .ql-sw");
+    if (sw) {
+      DD.copy(sw.dataset.hex, `${sw.dataset.hex} skopírované`);
+      sw.classList.add("copied");
+      setTimeout(() => sw.classList.remove("copied"), 900);
+      return;
+    }
+
+    const card = e.target.closest(".card[data-id]");
+    if (card && e.target.closest("[data-prompt]")) { const it = itemOf(card); if (it) copyPrompt(it); return; }
+    if (card && e.target.closest("[data-look]")) { lookAt(card); return; }
+    // the picture opens the quick look; ⌘ / ctrl / middle click still open the site in a new tab
+    if (card && e.target.closest(".shot") && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      lookAt(card);
+      return;
+    }
+
+    // font / tech chips: the library filters in place, other pages go there
+    const f = e.target.closest("a[data-filter]");
+    if (f && DD.onFilter && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      const apply = () => DD.onFilter(f.dataset.filter, f.dataset.value);
+      ql.open ? closeLook(apply) : apply();
+    }
+  });
+})();
+</script><script>
+(() => {
+  // saved (♥) — also things liked on earlier days or straight from the email
+  const savedGrid = document.getElementById("saved-grid");
+  let archive = {};
+  function paintSaved(votes) {
+    const list = Object.entries(votes)
+      .filter(([, x]) => x.v === 1)
+      .map(([id, x]) => ({ ...(archive[id] || x.item || {}), at: x.at }))
+      .filter(it => it.url)
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    document.getElementById("saved").hidden = !list.length;
+    document.getElementById("saved-link").hidden = !list.length;
+    document.getElementById("saved-count").textContent = list.length || "";
+    document.getElementById("saved-n").textContent = list.length || "";
+    savedGrid.innerHTML = list.map(({ at, ...it }) => DD.cardHTML(it, { date: true })).join("");
+    DD.paint();
+  }
+  DD.onVotes(paintSaved);
+  const savedToggle = document.getElementById("saved-toggle");
+  const openSaved = open => {
+    savedGrid.hidden = !open;
+    document.getElementById("saved").classList.toggle("open", open);
+    savedToggle.setAttribute("aria-expanded", String(open));
+    savedToggle.querySelector(".toggle-label").textContent = open ? "Skryť ↑" : "Zobraziť ↓";
+  };
+  savedToggle.addEventListener("click", () => openSaved(savedGrid.hidden));
+  document.getElementById("saved-link").addEventListener("click", () => openSaved(true));
+  if (location.hash === "#saved" || DD.goTo === "saved") openSaved(true);
+  if (document.body.classList.contains("owner")) {
+    DD.archive().then(items => {
+      archive = Object.fromEntries(items.map(it => [it.id, it]));
+      paintSaved(DD.votes());
+    });
+  }
+
+  // section bar: a line under it once it sticks, the section in view highlighted
+  const nav = document.querySelector(".secnav"), navIn = nav.firstElementChild;
+  const sentinel = document.createElement("div");
+  nav.before(sentinel);
+  new IntersectionObserver(([e]) => nav.classList.toggle("stuck", !e.isIntersecting)).observe(sentinel);
+  const links = [...navIn.querySelectorAll('a[href^="#"]')];
+  const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const inView = new Set();
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id));
+    const cur = targets.find(t => inView.has(t.id));
+    let active;
+    links.forEach(a => {
+      const on = !!cur && a.getAttribute("href") === "#" + cur.id;
+      a.classList.toggle("on", on);
+      if (on) active = a;
+    });
+    if (active && navIn.scrollWidth > navIn.clientWidth) {
+      navIn.scrollTo({ left: active.offsetLeft - navIn.clientWidth / 2 + active.offsetWidth / 2, behavior: "smooth" });
+    }
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  targets.forEach(t => spy.observe(t));
+})();
+</script>
+<script>
+(() => {
+  const { FEEDBACK, KEY } = DD;
+
+  // taste profile — editable on the owner's devices
+  const tasteText = document.getElementById("taste-text"), tasteForm = document.getElementById("taste-form");
+  const tasteEdit = document.getElementById("taste-edit"), tasteMsg = document.getElementById("taste-msg");
+  const area = tasteForm.querySelector("textarea");
+  let tasteValue = "P\u00e1\u010di sa ti:\n- S\u00fa\u010dasn\u00e1 editori\u00e1lna typografia, v\u00fdrazn\u00e9 groteskov\u00e9 a serifov\u00e9 p\u00edsma\n- Obalov\u00fd dizajn a identity s hrav\u00fdm charakterom a silnou farbou\n- Kinetick\u00e1 typografia, 3D textov\u00e9 efekty, dithering a zrnit\u00e9 shadery\n- Preh\u013eadn\u00e9 dashboardy a mobiln\u00e9 appky s mapami a m\u00e4kk\u00fdmi kartami\n- Hrav\u00fd produktov\u00fd dizajn: retro aut\u00e1, hodinky, farebn\u00fd n\u00e1bytok\nNebav\u00ed \u0165a:\n- Vintage tla\u010doviny: star\u00e9 etikety, reklamy a obaly platn\u00ed 1900\u201370\n- \u0160abl\u00f3nov\u00e9 UI mikrointerakcie: karusely, tooltipy, gal\u00e9rie, platby\n- Generick\u00e9 SaaS a fintech landingy s anonymn\u00fdmi gradientmi\n- Surov\u00e9 brutalistick\u00e9 weby a tmav\u00e9 rozhrania bez typografickej idey\n- In\u0161titucion\u00e1lne identity a magaz\u00ednov\u00e9 layouty bez hravosti";
+  if (FEEDBACK && KEY) {
+    tasteEdit.hidden = false;
+    document.getElementById("taste-howto").hidden = true;
+  }
+  const showTaste = t => { tasteValue = t; if (t) tasteText.textContent = t; };
+  tasteEdit.addEventListener("click", () => {
+    area.value = tasteValue;
+    tasteForm.hidden = false; tasteText.hidden = true; tasteEdit.hidden = true; tasteMsg.textContent = "";
+    area.focus();
+  });
+  const closeEditor = () => { tasteForm.hidden = true; tasteText.hidden = false; tasteEdit.hidden = false; };
+  document.getElementById("taste-cancel").addEventListener("click", closeEditor);
+  tasteForm.addEventListener("submit", e => {
+    e.preventDefault();
+    tasteMsg.textContent = "Ukladám…";
+    fetch(FEEDBACK + "/taste", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: area.value, s: KEY, by: "user" }),
+    }).then(r => r.json()).then(r => {
+      if (!r.ok) throw new Error(r.error);
+      showTaste(r.text); closeEditor();
+    }).catch(() => { tasteMsg.textContent = "Neuložilo sa — otvor stránku znova cez odkaz v maile."; });
+  });
+  if (FEEDBACK && KEY) fetch(FEEDBACK + "/taste", { headers: { Authorization: "Bearer " + KEY } }).then(r => r.json()).then(t => showTaste(t.text || "")).catch(() => {});
+
+  // newsletter: the form shows up once the worker can send mail (a verified domain in Resend)
+  const sub = document.getElementById("subscribe");
+  if (FEEDBACK && sub && !KEY) {
+    fetch(FEEDBACK + "/subscribe").then(r => r.json()).then(r => { sub.hidden = !r.enabled; }).catch(() => {});
+    sub.addEventListener("submit", e => {
+      e.preventDefault();
+      const msg = document.getElementById("sub-msg"), btn = sub.querySelector("button");
+      btn.disabled = true;
+      msg.textContent = "Posielam…";
+      fetch(FEEDBACK + "/subscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: sub.email.value, website: sub.website.value }),
+      }).then(r => r.json()).then(r => {
+        msg.textContent = r.ok ? r.message || "Skontroluj si mail a potvrď odber." : r.error;
+        if (r.ok) sub.email.value = "";
+      }).catch(() => { msg.textContent = "Nepodarilo sa, skús to prosím neskôr."; })
+        .finally(() => { btn.disabled = false; });
+    });
+  }
+
+  if (DD.goTo) document.getElementById(DD.goTo)?.scrollIntoView();
+  DD.paint();
+  DD.openFromHash();
+})();
+</script>
+</body>
+</html>
